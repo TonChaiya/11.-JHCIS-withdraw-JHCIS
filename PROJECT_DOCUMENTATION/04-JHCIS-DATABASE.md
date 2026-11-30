@@ -1,0 +1,95 @@
+# โครงสร้างฐานข้อมูล JHCIS ที่เกี่ยวข้อง
+
+เอกสารเวอร์ชัน: **1.6.0**  
+อัปเดตล่าสุด: **30 พฤศจิกายน 2026**
+
+> ข้อบังคับ: ระบบไม่สร้างตารางใหม่ใน `jhcisdb` ตาราง `web_drug_code_map` อยู่ในฐาน MySQL ของ Laragon (`jhcis_drug_web` โดยค่าเริ่มต้น) เท่านั้น
+
+## ตาราง `drugstoretoloan`
+
+หน้าจำหน่ายคลังย่อยอ่านยอดประกอบจาก `cdrug`, `office`, `drugstorereceive`, `drugstorereceivedetail`, `visit`, `visitdrug`, `visitepi`, `visitfp`, `person` และ `drugstoretoloan` แต่เขียนเฉพาะ `drugstoretoloan` เท่านั้น
+
+- เป้าหมาย: `cdrug.drugtype='11' AND cdrug.drugflag='1'`
+- `loantype='1'` และ `'3'` เป็นยอดออก; `'2'` เป็นยอดรับคืน
+- ใบจำหน่ายใหม่ใช้ `loantype='3'` และหนึ่ง `loanno` ร่วมกันหลาย `drugcode`
+- ตารางเป็น MyISAM และไม่มี Lot/วันหมดอายุ จึงตัดยอดระดับรหัสยา ไม่แตะ detail ของคลังใหญ่หรือใบรับคลังย่อย
+- โมดูลใช้ named lock และ table lock ขณะหาเลขถัดไป/INSERT เพื่อลดโอกาสเลขเอกสารชนกัน
+
+## รายงานยาติดลบแบบอ่านอย่างเดียว
+
+หน้า `ตรวจยาติดลบ` อ่าน `cdrug`, `cdrugremain`, `cdrugunitsell`, `office`, `drugstorereceive`, `drugstorereceivedetail`, `visit`, `visitdrug`, `visitepi`, `visitfp`, `person` และ `drugstoretoloan` สูตรรายเดือนเทียบเท่า `rdrugstore_all`: `opening = cdrugremain.remain + receipts before start - issues before start` และ `closing = opening + receipts in period - issues in period` เฉพาะ `drugtype IN ('01','04','10') AND drugflag='1'` โมดูลไม่มี INSERT, UPDATE, DELETE, REPLACE หรือ TRUNCATE และไม่เปลี่ยนพฤติกรรมที่ JHCIS ยอมให้จ่ายยาเมื่อยอดไม่พอ
+
+## รายงานคงเหลือคลังนอกแบบเลือกตัวกรอง
+
+หน้า `คงเหลือคลังนอก` อ่านตารางชุดเดียวกับรายงานยาติดลบ แต่ผู้ใช้เลือก `cdrug.drugtype` และ `drugflag` ได้ สูตรใช้ `cdrugremain.remain` ณ วันเริ่มคลัง บวกใบรับ หักงานบริการ และรวมผลสุทธิ `drugstoretoloan` โดย `loantype IN ('1','3')` เป็นยอดออกและ `loantype='2'` เป็นยอดรับคืน ระบบคำนวณทั้งยอดปลายช่วงและยอดถึงวันปัจจุบัน โมดูลใหม่ไม่มีคำสั่งเขียนฐานข้อมูลและไม่สร้างตารางใหม่
+
+## รายงานเบิกผิดปกติแบบอ่านอย่างเดียว
+
+หน้า `ตรวจเบิกผิดปกติ` อ่าน `drugrepositorytaken`, `drugrepositorytakendetail`, `drugrepositoryout`, `drugrepositoryoutdetail`, `cdrug`, `drugstorereceive` และ `drugstorereceivedetail` โดยไม่เขียนตารางใด ใช้ `runno` เป็นลำดับการสร้างใบจ่ายและ `outdate` เป็นวันที่เอกสาร เนื่องจากหัวใบจ่ายไม่มี timestamp หรือ source จึงไม่สามารถพิสูจน์แหล่งสร้างใบเก่าทุกรายการได้ การพบหมายเหตุใบรับรูปแบบของเว็บใช้ยืนยัน `web_confirmed`; รายการอื่นแสดงเป็น heuristic เพื่อให้เจ้าหน้าที่ตรวจต่อ
+
+ยอดปลอดภัยของใบย้อนหลังคือค่าต่ำสุดระหว่างยอดที่คำนวณได้ ณ `outdate` กับยอดหลังเอกสาร `runno` ที่มีอยู่ก่อน ส่วนล็อตติดลบใช้ยอดรับทั้งหมดลบยอดจ่ายทั้งหมดของ Physical lot เดียวกัน
+
+### การแก้การอ้างอิง Lot
+
+การยืนยันจาก Timeline ใช้ `UPDATE drugrepositoryoutdetail SET lotno=?` โดยไม่เปลี่ยน `drugcode`, `dateexpire`, `lotamount`, `packamount`, ราคา หรือเลขเอกสาร Lot ปลายทางต้องมีใน `drugrepositorytakendetail` จริงและมียอดปลอดภัยเพียงพอ หากหัวใบจ่ายเป็น `outtype='3'` จะเปลี่ยน `drugstorereceivedetail.lotno` ของใบรับที่ `recievenoreal=outno` คู่กันด้วย เฉพาะเมื่อจับคู่ได้หนึ่งรายการและจำนวนหน่วยย่อยตรงกัน ตารางหัว ใบรับคลังใหญ่ และตารางอื่นไม่ถูกแก้
+
+## ตาราง Mapping ของเว็บใน Laragon
+
+`web_drug_code_map` ใช้ primary key `(pcucode, working_code)` และเก็บ `drugcode`, ชื่อจากไฟล์, สถานะ, ชื่อไฟล์ต้นทาง และเวลาอัปเดต การ import ตรวจว่า drugcode มีใน `jhcisdb.cdrug` แต่ insert/update เกิดผ่าน connection ของ Laragon เท่านั้น
+
+## ตารางที่เว็บเขียน
+
+| ตาราง | หน้าที่ |
+|---|---|
+| `drugrepositoryout` | หัวใบจ่ายคลังใหญ่ |
+| `drugrepositoryoutdetail` | รายการจ่าย ล็อต จำนวน หน่วย ราคา และ remain |
+| `drugstorereceive` | หัวรับคลังย่อยสำหรับ `outtype='3'` |
+| `drugstorereceivedetail` | รายการรับคลังย่อยในหน่วยย่อย |
+| `drugstoretoloan` | หน้า `จำหน่ายคลังย่อย` เพิ่มรายการออกประเภท `loantype='3'`; workflow นี้ไม่เขียนตารางอื่น |
+
+## ตารางที่เว็บอ่าน
+
+| ตาราง | หน้าที่ |
+|---|---|
+| `cdrug`, `cdrugunitsell` | ชื่อยา หน่วย ยอดตั้งต้น และข้อมูลวัคซีน |
+| `drugrepositorytaken`, `drugrepositorytakendetail` | รายการรับคลังใหญ่ |
+| `office` | PCU และวันเริ่มคลังย่อย |
+| `visit`, `visitdrug` | การใช้ยาทั่วไปในบริการ |
+| `visitepi` | การใช้วัคซีน |
+| `visitfp` | เวชภัณฑ์วางแผนครอบครัว/ตรวจครรภ์ |
+| `drugstoretoloan` | ให้ยืมและรับคืนคลังย่อย |
+
+## สูตรคลังใหญ่
+
+```text
+คงเหลือรายล็อต
+= SUM(drugrepositorytakendetail.lotamount)
+- SUM(drugrepositoryoutdetail.lotamount)
+```
+
+Physical lot ใช้ `pcucode + drugcode + dateexpire + TRIM(lotno) + packamount` ราคาและหน่วยเลือกจากรายการรับของล็อตนั้น
+
+### วันที่ย้อนหลัง
+
+```text
+จำนวนที่อนุญาต = MIN(ยอด ณ วันที่เลือก, ยอดปัจจุบัน)
+```
+
+ล็อตที่เคยมีแต่ปัจจุบันหมดจะแสดงเพื่อเป็นประวัติและห้ามกรอก ต้องยกเลิกใบจ่ายครั้งหลังที่ใช้ล็อตก่อน เพื่อไม่ให้ยอดปัจจุบันติดลบ
+
+## การแปลงจำนวนและราคาเมื่อเข้าคลังย่อย
+
+```text
+drugstorereceivedetail.amount = lotamount × packamount
+drugstorereceivedetail.cost   = lotprice ÷ packamount
+```
+
+`lotamount` ฝั่งคลังใหญ่เป็นจำนวนหน่วยใหญ่ ส่วน `amount` ฝั่งคลังย่อยเป็นหน่วยย่อย
+
+## วัคซีน
+
+วัคซีนส่วนใหญ่มี `cdrug.drugtype='05'` การย้ายระหว่างคลังใช้ตารางใบจ่าย/ใบรับข้างต้น เมื่อฉีดผู้รับบริการ JHCIS บันทึก `visitepi` ไม่ใช่ `visitdrug`
+
+`visitepi` เก็บ `vaccinecode`, `lotno`, วันหมดอายุ และ visit โดยทั่วไปหนึ่งแถวเป็นหนึ่ง dose รหัส `RB12`, `RB22`, `RB32`, `RB42`, `RB52` ถูกคิดการใช้ `0.2` หน่วยต่อแถวในสูตร JHCIS
+
+การนับใช้ใน View เดิมรวมตามรหัส/กลุ่มวัคซีน ไม่ใช่บัญชี FEFO รายล็อตที่สมบูรณ์ จึงต้องระวังเมื่อแก้ล็อตย้อนหลัง

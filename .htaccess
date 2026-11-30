@@ -1,0 +1,6 @@
+DirectoryIndex index.html
+
+# Backend ของระบบนี้ทำงานด้วย Node.js ที่พอร์ต 3080
+# เมื่อเข้า http://localhost/web/ ผ่าน Apache ให้ส่งไปยังตัวเว็บที่ทำงานอยู่
+RewriteEngine On
+RewriteRule ^$ http://127.0.0.1:3080/ [R=302,L]

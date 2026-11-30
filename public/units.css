@@ -1,0 +1,434 @@
+.quantity {
+  grid-template-columns: 1fr 90px 120px;
+  gap: 10px;
+}
+
+.document-bar {
+  display: grid;
+  grid-template-columns: minmax(180px, .7fr) minmax(190px, .55fr) 1fr;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 22px;
+  padding: 18px 22px;
+  border-left: 5px solid var(--gold);
+}
+
+.issue-panel {
+  margin-bottom: 22px;
+  padding: 20px 22px 14px;
+  border-top: 5px solid var(--green);
+}
+
+.issue-panel-top {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(170px, .65fr) minmax(170px, .55fr) minmax(210px, .8fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.issue-panel-top h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.issue-panel-top label,
+.issue-fields label,
+.selected-item label {
+  margin: 0;
+}
+
+.issue-fields {
+  display: grid;
+  grid-template-columns: minmax(150px, .55fr) minmax(210px, .75fr) minmax(240px, 1fr) minmax(220px, .9fr);
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.issue-fields select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #cfd9d1;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #f1f4f1;
+}
+
+.issue-fields label small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.selected-area {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.selected-area .empty {
+  padding: 18px;
+  background: #fafcf9;
+}
+
+.selected-list {
+  max-height: 260px;
+  overflow: auto;
+}
+
+.selected-item {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.2fr) minmax(190px, .8fr) 150px 48px;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.selected-item:last-child {
+  border-bottom: 0;
+}
+
+.selected-item small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.selected-item button,
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--danger);
+  cursor: pointer;
+}
+
+.selected-qty {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.issue-footer {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.issue-footer .summary {
+  margin: 0;
+  padding: 10px 0;
+}
+
+.draft-status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.draft-status.dirty {
+  color: #9a6d0b;
+  font-weight: 700;
+}
+
+.issue-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.issue-actions .primary {
+  min-width: 150px;
+}
+
+.workspace {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.catalog-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 16px;
+}
+
+.catalog-toggle-row span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.catalog-toggle {
+  min-width: 190px;
+  border-color: var(--green);
+}
+
+.document-number {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 3px 12px;
+}
+
+.document-number span,
+.document-number small,
+.asof-note span {
+  color: var(--muted);
+}
+
+.document-number strong {
+  font-size: 30px;
+  color: var(--green);
+}
+
+.document-number small {
+  grid-column: 1 / -1;
+  font-size: 11px;
+}
+
+.document-bar label {
+  margin: 0;
+}
+
+.asof-note {
+  display: flex;
+  flex-direction: column;
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.asof-note span {
+  margin-top: 3px;
+  font-size: 12px;
+}
+
+.stock-row {
+  grid-template-columns: minmax(210px, 1.35fr) repeat(4, minmax(100px, .5fr)) 150px;
+}
+
+.movement-toggle {
+  display: block;
+  margin-top: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green2);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.lot-movements {
+  padding: 14px 18px 18px;
+  border-bottom: 1px solid var(--line);
+  background: #f7faf7;
+}
+
+.movement-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.movement-summary strong { color: var(--green); }
+.lot-movements section + section { margin-top: 14px; }
+.lot-movements h4 { margin: 0 0 7px; font-size: 13px; }
+.movement-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+.movement-table th, .movement-table td { padding: 8px 10px; font-size: 12px; }
+.movement-table td small { color: var(--muted); }
+.movement-empty, .movement-loading, .movement-error { padding: 12px; border-radius: 8px; background: #fff; color: var(--muted); font-size: 12px; }
+.movement-error { color: var(--danger); }
+
+.stock-row.blocked-lot { position: relative; background: #fff2f1; border-left: 5px solid var(--danger); }
+.stock-row.blocked-lot::after { content: ""; position: absolute; left: 12px; right: 12px; top: 50%; height: 2px; background: rgba(182,70,59,.72); pointer-events: none; transform: rotate(-.35deg); }
+.stock-row.blocked-lot .row-actions { opacity: .7; }
+.stock-row.limited-lot { background: #fffaf0; border-left: 5px solid var(--gold); }
+.drug-title .blocked-label { background: #f8d7d3; color: #982d26; }
+.drug-title .limited-label { background: #fff0c7; color: #805c0b; }
+.current-balance { display: block; margin-top: 4px; color: #9a6d0b; font-size: 11px; font-weight: 700; }
+.current-balance.zero { color: var(--danger); }
+
+.issue-detail-button { border: 0; background: transparent; color: var(--green); cursor: pointer; font-weight: 800; text-align: left; }
+.issue-detail-button span { display: block; margin-top: 2px; color: var(--green2); font-size: 10px; font-weight: 600; text-decoration: underline; }
+#issueDetailDialog { width: min(1120px, calc(100vw - 30px)); max-width: 1120px; max-height: calc(100vh - 30px); overflow: hidden; }
+.detail-dialog-head { display: flex; justify-content: space-between; align-items: start; gap: 20px; padding: 20px 22px 14px; border-bottom: 1px solid var(--line); }
+.detail-dialog-head h2 { margin: 0; }
+.detail-dialog-head form { padding: 0; }
+.detail-head-actions { display: flex; align-items: center; gap: 9px; }
+.detail-close { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--paper); color: var(--muted); cursor: pointer; font-size: 25px; line-height: 1; }
+.detail-dialog-body { max-height: calc(100vh - 205px); padding: 18px 22px; overflow: auto; }
+.detail-meta { display: grid; grid-template-columns: repeat(4, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.detail-meta div { padding: 11px 12px; border-radius: 9px; background: #f5f8f4; }
+.detail-meta small, .detail-meta strong, .detail-table td small { display: block; }
+.detail-meta small, .detail-table td small { color: var(--muted); }
+.detail-meta strong { margin-top: 4px; }
+.detail-table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.detail-table th, .detail-table td { padding: 10px 11px; font-size: 12px; }
+.detail-table td small { margin-top: 3px; }
+.detail-summary { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px 24px; padding: 14px 4px 0; }
+.detail-summary strong { color: var(--green); }
+.detail-remark { margin-top: 14px; padding: 11px 13px; border-radius: 9px; background: #fff5dd; }
+.detail-dialog-foot { display: flex; justify-content: flex-end; padding: 12px 22px 16px; border-top: 1px solid var(--line); }
+.danger-button { border: 1px solid #9d332b; border-radius: 10px; padding: 9px 13px; background: var(--danger); color: #fff; font-weight: 800; cursor: pointer; }
+.danger-button:disabled { opacity: .45; cursor: not-allowed; }
+.delete-item-button { border: 0; background: transparent; color: var(--danger); font-weight: 700; cursor: pointer; text-decoration: underline; }
+#deleteIssueDialog { width: min(620px, calc(100vw - 30px)); max-width: 620px; }
+.delete-dialog-content { padding: 24px; }
+.delete-dialog-content h2 { margin: 0 0 14px; }
+.delete-check ul { margin: 10px 0; padding-left: 22px; }
+.delete-warning, .delete-blocked { margin-top: 13px; padding: 12px 14px; border-radius: 9px; }
+.delete-warning { background: #fff1cc; color: #715510; }
+.delete-blocked { background: #f8d7d3; color: #8d2e27; }
+.delete-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 20px; }
+
+.drug-title em {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #fff1cc;
+  color: #785b16;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.row-actions {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 7px;
+  align-items: end;
+}
+
+.row-actions span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.row-actions label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.row-actions input {
+  margin-top: 4px;
+  padding: 8px;
+  text-align: center;
+}
+
+.row-actions .add {
+  height: 38px;
+  padding: 7px 9px;
+}
+
+.lot-guidance {
+  display: flex;
+  gap: 10px;
+  padding: 10px 18px;
+  background: #f8f2df;
+  color: #6f5b27;
+  font-size: 12px;
+}
+
+.lot-guidance span {
+  color: #806f45;
+}
+
+.category-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 10px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--green);
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.category-heading span,
+.category-heading small {
+  color: #cfe4dc;
+  font-size: 11px;
+}
+
+.category-heading strong {
+  font-size: 18px;
+  letter-spacing: .04em;
+}
+
+.category-heading small {
+  margin-left: auto;
+}
+
+@media (max-width: 420px) {
+  .quantity {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .quantity > small {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .detail-meta { grid-template-columns: 1fr 1fr; }
+  .catalog-toggle-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .document-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .asof-note {
+    grid-column: 1 / -1;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .stock-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stock-row .drug-title,
+  .stock-row .row-actions {
+    grid-column: 1 / -1;
+  }
+
+  .issue-panel-top,
+  .issue-fields,
+  .issue-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-item {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .selected-item > div {
+    grid-column: 1 / -1;
+  }
+
+  .issue-actions {
+    flex-wrap: wrap;
+  }
+}
