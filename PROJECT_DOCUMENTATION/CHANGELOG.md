@@ -1,7 +1,16 @@
 # บันทึกการเปลี่ยนแปลง
 
-เอกสารเวอร์ชัน: **1.8.2**  
+เอกสารเวอร์ชัน: **1.8.2**
 อัปเดตล่าสุด: **30 พฤศจิกายน 2026**
+
+## Documentation update — 1.8.2 · 30 พฤศจิกายน 2026
+
+- อัปเดตพาธโครงการเป็น `C:\laragon\www\11.-JHCIS-withdraw-JHCIS` ใน README, AGENTS, Architecture และคู่มือเริ่มระบบ
+- บันทึกสถานะ Git ปัจจุบัน: branch `main`, remote GitHub, commit เริ่มต้น `007a649` รุ่น 1.8.2 และยังไม่มี tag/release
+- แก้ข้อมูลการเริ่มระบบให้ตรงจริง: Procfile ปัจจุบันไม่มีรายการ autorun จึงใช้ `start.bat` หรือ `npm start`
+- เพิ่มคำเตือนว่า audit NDJSON สองไฟล์ถูก Git ติดตามอยู่และควรตรวจข้อมูลจริงก่อนเผยแพร่ repository/release
+- ไม่เปลี่ยน Application version 1.8.2, source code, API, SQL หรือฐานข้อมูล
+- เวอร์ชันงานและชุดเอกสารคงที่ 1.8.2; architecture 1.6.3, operations 1.6.2, root README 1.7.3 และ AGENTS 1.0.1 เป็นเลขติดตามรายไฟล์
 
 ## 1.8.2 — 30 พฤศจิกายน 2026
 

@@ -1,6 +1,6 @@
 # สถาปัตยกรรมและโครงสร้างไฟล์
 
-เอกสารเวอร์ชัน: **1.6.2**  
+เอกสารเวอร์ชัน: **1.6.3**
 อัปเดตล่าสุด: **30 พฤศจิกายน 2026**
 
 ## สถาปัตยกรรม
@@ -23,7 +23,7 @@ data/settings.json    MySQL jhcisdb ── JHCIS Desktop
 ## โครงสร้างไฟล์
 
 ```text
-C:\laragon\www\web\
+C:\laragon\www\11.-JHCIS-withdraw-JHCIS\
 ├─ AGENTS.md
 ├─ PROJECT_DOCUMENTATION.md
 ├─ PROJECT_DOCUMENTATION\

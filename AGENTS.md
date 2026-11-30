@@ -1,6 +1,6 @@
 # Project maintenance rules
 
-These rules apply to the entire `C:\laragon\www\web` project.
+These rules apply to the entire `C:\laragon\www\11.-JHCIS-withdraw-JHCIS` project.
 
 1. Read `PROJECT_DOCUMENTATION.md`, then `PROJECT_DOCUMENTATION/README.md`, before changing this project.
 2. Every addition, modification, update, move, rename, or deletion of code, configuration, API behavior, database logic, tests, or project files MUST update the affected topic file under `PROJECT_DOCUMENTATION/` in the same task.

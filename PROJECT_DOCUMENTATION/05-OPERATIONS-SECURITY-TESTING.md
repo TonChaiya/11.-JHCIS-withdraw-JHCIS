@@ -1,6 +1,6 @@
 # การติดตั้ง ตั้งค่า ความปลอดภัย และทดสอบ
 
-เอกสารเวอร์ชัน: **1.6.1**  
+เอกสารเวอร์ชัน: **1.6.2**
 อัปเดตล่าสุด: **30 พฤศจิกายน 2026**
 
 ## ความปลอดภัยของหน้าจำหน่ายคลังย่อย
@@ -56,11 +56,11 @@ API ส่งรหัสผ่านออกเป็น `********` และ�
 
 ## เริ่มระบบ
 
-1. เปิด Laragon ตามปกติ; `C:\laragon\usr\Procfile` จะรัน `node server.js` ที่ `C:\laragon\www\web` อัตโนมัติ
-2. เข้า `http://localhost:8081/web/` ตาม Apache port ของเครื่องนี้ หรือเข้า `http://127.0.0.1:3080`
-3. `start.bat` ยังใช้เป็นทางสำรองเมื่อไม่ได้เปิดผ่าน Laragon และตอนนี้จะค้นหา Node.js จาก `C:\Program Files\nodejs\node.exe`, `C:\laragon\bin\nodejs\node.exe` หรือ PATH ได้โดยอัตโนมัติ
+1. เปิดโฟลเดอร์ `C:\laragon\www\11.-JHCIS-withdraw-JHCIS`
+2. ดับเบิลคลิก `start.bat` หรือรัน `npm start`
+3. เข้า `http://127.0.0.1:3080`
 
-รายการ Procfile คือ `JHCIS Drug Web: autorun node server.js PWD=C:\laragon\www\web` และอาศัย Node.js ที่ติดตั้งใน `C:\laragon\bin\nodejs` การแก้ Procfile มีผลเมื่อเปิด Laragon ครั้งถัดไป
+`C:\laragon\usr\Procfile` ที่ตรวจเมื่อ 30 พฤศจิกายน 2026 มีเฉพาะข้อความตัวอย่างและยังไม่มีรายการ autorun ของโครงการ จึงต้องเริ่มระบบด้วย `start.bat`/`npm start` จนกว่าจะเพิ่ม Procfile ใหม่ให้ชี้พาธปัจจุบัน
 
 คำสั่งพัฒนา:
 
@@ -71,6 +71,14 @@ npm test
 ```
 
 ถ้า `npm` ไม่อยู่ใน PATH แต่มี Node runtime ให้ใช้ `node --test`
+
+## Git และ Release
+
+- Repository: `https://github.com/TonChaiya/11.-JHCIS-withdraw-JHCIS.git`
+- Branch หลัก: `main`; snapshot แรกคือ commit `007a649` ข้อความ `V.1.8.2`
+- ขณะตรวจสอบยังไม่มี tag หากจะออก Release 1.8.2 ให้สร้าง annotated tag `v1.8.2`, push tag แล้วสร้าง GitHub Release จาก tag นั้น
+- Git history ยืนยันได้ตั้งแต่ 1.8.2 เป็นต้นไป ส่วนเวอร์ชันก่อนหน้าอ้างอิง Change Log ภายใน
+- `data/settings.json` ถูก ignore แต่ `data/deletion-audit.ndjson` และ `data/lot-correction-audit.ndjson` ถูก Git ติดตามอยู่ ต้องตรวจว่ามี PID/ข้อมูลผู้รับบริการหรือข้อมูลจริงหรือไม่ก่อนเปิด repository เป็นสาธารณะหรือทำ Release
 
 ## ความปลอดภัย
 

@@ -8,13 +8,17 @@
 
 1. ติดตั้ง Node.js 18 หรือใหม่กว่า
 2. ถ้าใช้ Laragon ให้ตรวจว่า Node.js ของ Laragon หรือ Windows อยู่ใน PATH หรืออยู่ที่ `C:\laragon\bin\nodejs\node.exe` / `C:\Program Files\nodejs\node.exe`
-3. ดับเบิลคลิก `start.bat` ใน `C:\laragon\www\11.เบิกยา JHCIS ผ่านเว็บ withdraw-JHCIS`
+3. ดับเบิลคลิก `start.bat` ใน `C:\laragon\www\11.-JHCIS-withdraw-JHCIS`
 4. เปิด `http://127.0.0.1:3080`
 5. หากย้ายไปเครื่องอื่น เปิดหน้า **ตั้งค่า** แล้วแก้ IP, พอร์ต, ชื่อฐานข้อมูล และรหัสสถานบริการ
 
 ค่าเริ่มต้นเชื่อมฐานข้อมูล JHCIS ในเครื่องนี้ที่ `127.0.0.1:3333/jhcisdb`
 
 หลังเปลี่ยนชื่อโฟลเดอร์ไม่ต้องใช้ URL เดิม `http://localhost/web/` ให้เปิด `http://127.0.0.1:3080` โดยตรง เพื่อไม่ให้ลิงก์เสียเมื่อชื่อโปรเจกต์เปลี่ยน
+
+## Git และ Release
+
+โครงการเริ่มใช้ Git ที่เวอร์ชัน 1.8.2 บนสาขา `main` โดย commit เริ่มต้นคือ `007a649` และ remote คือ `https://github.com/TonChaiya/11.-JHCIS-withdraw-JHCIS.git` ขณะตรวจสอบยังไม่มี Git tag จึงควรสร้าง tag เช่น `v1.8.2` เมื่อต้องการทำ GitHub Release แรก
 
 ถ้าเปิดแล้วหน้าเว็บยังไม่ขึ้น ให้รันคำสั่ง `C:\Program Files\nodejs\node.exe server.js` จากโฟลเดอร์โปรเจกต์ดูข้อความ error จริงก่อน เพราะปัญหาบ่อยหลังย้ายเครื่องคือ dependency ยังไม่ได้ติดตั้งหรือ Node ไม่อยู่ใน PATH
 
