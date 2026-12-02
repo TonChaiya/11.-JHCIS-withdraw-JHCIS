@@ -1,5 +1,110 @@
-.balance-page-head{align-items:center}.balance-readonly{display:flex;flex-direction:column;gap:.2rem;padding:.8rem 1rem;border:1px solid #bad8cd;border-radius:14px;background:#edf7f3;color:#145b4e;white-space:nowrap}.balance-readonly span{font-size:.82rem;color:#55726b}.balance-filter-card{display:grid;grid-template-columns:minmax(420px,1.3fr) minmax(280px,.9fr);gap:1rem;padding:1rem;margin-bottom:1rem;align-items:end}.balance-month-picker{display:grid;grid-template-columns:minmax(140px,1fr) 120px auto;gap:.65rem;align-items:end}.balance-month-picker>span{grid-column:1/-1;color:#5f716a;font-size:.84rem}.balance-filter-card label{display:flex;flex-direction:column;gap:.35rem;font-weight:700}.balance-filter-card input,.balance-filter-card select{min-height:42px}.balance-type-fieldset{border:1px solid #d7e1dc;border-radius:12px;padding:.55rem .75rem .75rem;min-width:0}.balance-type-fieldset legend{font-size:.8rem;font-weight:800;color:#50645c;padding:0 .35rem}.balance-type-options{display:flex;gap:.4rem;overflow:auto;padding-bottom:.15rem}.balance-type-options label{display:flex;flex-direction:row;align-items:center;gap:.3rem;margin:0;padding:.4rem .55rem;border:1px solid #d5e1dc;border-radius:9px;white-space:nowrap;background:#fff}.balance-type-options label:has(input:checked){background:#edf7f3;border-color:#7eb4a5;color:#155f50}.balance-type-options input{width:auto;min-height:auto;margin:0}.balance-type-options small{color:#71817a}.balance-select-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:.65rem}.balance-search{min-width:0}.balance-filter-card>.primary{justify-self:end}.balance-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1rem}.balance-summary-grid .card{display:flex;flex-direction:column;gap:.25rem;padding:1rem}.balance-summary-grid span{color:#65766f;font-size:.88rem}.balance-summary-grid strong{font-size:1.35rem}.balance-summary-grid .positive{background:#f3fbf8;border-color:#b9ded2}.balance-summary-grid .positive strong{color:#08745c}.balance-summary-grid .zero{background:#f8faf9}.balance-summary-grid .negative{background:#fff6f6;border-color:#edc1c1}.balance-summary-grid .negative strong{color:#b42318}.balance-report-card{padding:0;overflow:hidden}.balance-table-note{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.15rem;border-bottom:1px solid #dce6e2}.balance-table-note>div{display:flex;flex-direction:column;gap:.2rem}.balance-table-note span{font-size:.84rem;color:#60716a}.balance-table-wrap,.balance-ledger-wrap{max-width:100%;overflow:auto}.balance-table{width:100%;min-width:1080px;border-collapse:collapse}.balance-table th,.balance-table td,.balance-ledger th,.balance-ledger td{padding:.7rem .75rem;border-bottom:1px solid #e2e9e6;text-align:left;vertical-align:middle}.balance-table th,.balance-ledger th{background:#f5f8f7;color:#53665e;font-size:.78rem;white-space:nowrap}.balance-table .number,.balance-ledger .number{text-align:right;font-variant-numeric:tabular-nums}.balance-table small,.balance-ledger small{display:block;margin-top:.18rem;color:#71817a}.balance-drug-name{display:block;max-width:clamp(190px,24vw,330px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#123e36;cursor:help}.balance-in,.balance-positive-value{color:#08745c}.balance-out,.balance-negative-value{color:#b42318}.balance-zero-value{color:#687871}.balance-detail-button{border:1px solid #b7d5ca;background:#eef7f4;color:#155f50;border-radius:9px;padding:.45rem .65rem;white-space:nowrap}.balance-empty{text-align:center!important;padding:2rem!important;color:#60716a}.balance-empty strong,.balance-empty span{display:block}.balance-dialog{width:min(1080px,94vw)}.balance-trace-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-bottom:1rem}.balance-trace-summary>div{display:flex;flex-direction:column;gap:.2rem;padding:.8rem;border:1px solid #dce6e2;border-radius:12px;background:#f8faf9}.balance-trace-summary strong{font-size:1.2rem}.balance-ledger{width:100%;min-width:850px;border-collapse:collapse}.balance-ledger tr:not(.in-period){opacity:.58}.balance-ledger tr.in-period{background:#f6fbf9;opacity:1}.balance-ledger tr.after-period{background:#fffaf2}.balance-ledger small{display:block;color:#6b7b75;margin-top:.18rem}
-@media(max-width:950px){.balance-page-head{align-items:flex-start}.balance-readonly{white-space:normal}.balance-filter-card{grid-template-columns:1fr}.balance-select-grid{grid-template-columns:1fr 1fr}.balance-summary-grid{grid-template-columns:1fr 1fr}.balance-filter-card>.primary{justify-self:stretch}.balance-table-note{align-items:flex-start;flex-direction:column}}
-@media(max-width:600px){.balance-month-picker,.balance-select-grid,.balance-summary-grid,.balance-trace-summary{grid-template-columns:1fr}.balance-month-picker button{grid-column:1}.balance-table{min-width:900px}}
-.balance-type-options label{gap:.4rem}.balance-type-options label>span{font-weight:400}.balance-type-options label>span strong{color:#155f50}
-.balance-filter-card input:not([type="checkbox"]),.balance-filter-card select{width:100%;min-height:44px;padding:.62rem .75rem;border:1px solid #cbd8d2;border-radius:10px;background:#fff;color:#18332f;box-shadow:0 1px 2px rgba(25,57,50,.04)}.balance-filter-card input:not([type="checkbox"]):focus,.balance-filter-card select:focus{outline:3px solid rgba(31,108,96,.14);border-color:#1f6c60}.balance-field-label{display:block;margin-bottom:.35rem;font-size:.8rem;font-weight:800;color:#18332f}.balance-type-control{position:relative;min-width:0}.balance-type-control>small{display:block;margin-top:.35rem;color:#657872}.balance-type-dropdown{position:relative}.balance-type-dropdown summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:44px;padding:.62rem .75rem;border:1px solid #cbd8d2;border-radius:10px;background:#fff;color:#425951;cursor:pointer;list-style:none}.balance-type-dropdown summary::-webkit-details-marker{display:none}.balance-type-dropdown summary::after{content:'▾';color:#1f6c60;font-size:.85rem}.balance-type-dropdown[open] summary{border-color:#1f6c60;outline:3px solid rgba(31,108,96,.14)}.balance-type-dropdown[open] summary::after{content:'▴'}.balance-type-dropdown .balance-type-options{position:absolute;z-index:15;top:calc(100% + .4rem);left:0;right:0;display:grid;grid-template-columns:1fr;gap:.3rem;max-height:320px;padding:.55rem;overflow:auto;border:1px solid #cbd8d2;border-radius:12px;background:#fff;box-shadow:0 14px 35px rgba(25,57,50,.16)}.balance-type-dropdown .balance-type-options label{width:100%;padding:.55rem .65rem}.balance-type-dropdown .balance-type-options label>span{flex:1}.balance-type-dropdown .balance-type-options small{margin-left:auto}.balance-filter-card button{min-height:44px}
+/* Outer-balance workspace. Match the approved outer-store design without sharing selectors. */
+#outerBalancePage,#outerBalanceTraceDialog{
+  --balance-line:#dbe6e0;--balance-muted:#506862;--balance-tint:#f2f8f5;--balance-radius:10px;
+  --balance-shadow:0 1px 2px #18332f07,0 8px 22px -14px #18332f36;
+}
+#outerBalancePage{min-width:0;font-size:.875rem}
+#outerBalancePage .balance-page-head{align-items:center;gap:16px;margin-bottom:14px;padding:2px 0 15px;border-bottom:1px solid var(--balance-line)}
+#outerBalancePage .balance-heading{display:flex;align-items:center;gap:13px;min-width:0}
+#outerBalancePage .balance-heading-mark{display:grid;place-items:center;flex:0 0 42px;height:42px;border:1px solid #c8ded3;border-radius:10px;background:linear-gradient(145deg,#e6f3ec,#f7faf7);color:var(--green)}
+#outerBalancePage .balance-heading-mark svg{width:23px;height:23px}
+#outerBalancePage .eyebrow{color:var(--green2);font-size:.7rem;letter-spacing:.07em;margin-bottom:3px}
+#outerBalancePage h1{font-family:inherit;font-size:clamp(1.4rem,2.2vw,1.95rem);font-weight:750;line-height:1.22;margin:0 0 4px}
+#outerBalancePage .balance-page-head p:not(.eyebrow){color:var(--balance-muted);font-size:.82rem}
+#outerBalancePage .balance-readonly{display:grid;gap:3px;flex:none;border-left:1px solid var(--balance-line);padding-left:14px;color:var(--green);font-size:.79rem}
+#outerBalancePage .balance-readonly span{color:var(--balance-muted);font-size:.73rem}
+
+#outerBalancePage .balance-filter-card{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(150px,1.15fr) auto;gap:10px;
+  align-items:end;padding:12px;border:1px solid var(--balance-line);border-radius:var(--balance-radius);
+  background:#fbfdfb;box-shadow:var(--balance-shadow);
+}
+#outerBalancePage .balance-filter-card>*{min-width:0}
+#outerBalancePage .balance-filter-card label,#outerBalancePage .balance-field-label{display:grid;gap:4px;margin:0;font-size:.76rem;font-weight:700;color:var(--balance-muted)}
+#outerBalancePage .balance-month-picker{grid-column:span 3;display:grid;grid-template-columns:minmax(0,1fr) 100px auto;align-items:end;gap:4px 8px;padding-right:12px;border-right:1px solid var(--balance-line)}
+#outerBalancePage .balance-month-picker>span,#outerBalancePage .balance-type-control>small{grid-column:1/-1;display:block;min-height:1.2em;color:var(--balance-muted);font-size:.72rem}
+#outerBalancePage .balance-type-control{grid-column:span 3;display:grid;gap:4px;min-width:0}
+#outerBalancePage .balance-select-grid{grid-column:span 4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#outerBalancePage .balance-select-grid label{min-width:0}
+#outerBalancePage .balance-filter-card :is(input:not([type="checkbox"]),select,button,summary){height:36px;padding:7px 9px;border-radius:8px;font:inherit;font-size:.82rem}
+#outerBalancePage .balance-filter-card button{white-space:nowrap;font-weight:750}
+#outerBalancePage .balance-filter-card :is(input:not([type="checkbox"]),select,summary){min-width:0;width:100%;margin:0;border:1px solid #cfd9d1;background:#fff;color:var(--ink)}
+#outerBalancePage #loadOuterBalance{min-inline-size:178px}
+#outerBalancePage .balance-type-dropdown{position:relative;min-width:0}
+#outerBalancePage .balance-type-dropdown summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;overflow:hidden}
+#outerBalancePage .balance-type-dropdown summary::-webkit-details-marker{display:none}
+#outerBalancePage .balance-type-dropdown summary::after{content:"▾";color:var(--green2)}
+#outerBalancePage .balance-type-dropdown[open]{z-index:8}
+#outerBalancePage .balance-type-dropdown[open] summary::after{content:"▴"}
+#outerBalancePage .balance-type-options{position:absolute;inset-inline:0;top:calc(100% + 5px);display:grid;gap:3px;max-block-size: min(310px,45vh);overflow:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--balance-line);border-radius:10px;background:#fff;box-shadow:0 8px 22px #18332f24}
+#outerBalancePage .balance-type-dropdown:not([open]) .balance-type-options{display:none}
+#outerBalancePage .balance-type-options label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;color:var(--ink);cursor:pointer}
+#outerBalancePage .balance-type-options label:hover,#outerBalancePage .balance-type-options label:has(input:checked){background:#eaf5ef}
+#outerBalancePage .balance-type-options input{width:auto;margin:0;accent-color:var(--green)}
+#outerBalancePage .balance-type-options small{color:var(--balance-muted)}
+
+#outerBalancePage .balance-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:10px 0;padding:8px 0;background:var(--balance-tint);border:1px solid var(--balance-line);border-radius:10px}
+#outerBalancePage .balance-summary-grid>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:1px clamp(10px,1.4vw,20px);min-width:0}
+#outerBalancePage .balance-summary-grid>div+div{border-left:1px solid #d5e3da}
+#outerBalancePage .balance-summary-grid dt{color:var(--balance-muted);font-size:.78rem}
+#outerBalancePage .balance-summary-grid dd{margin:0;color:var(--green);font-size:1.2rem;line-height:1.15;font-weight:750;font-variant-numeric:tabular-nums}
+#outerBalancePage .balance-summary-grid .negative dd{color:#9a2525}
+#outerBalancePage .balance-report-card{min-width:0;overflow:hidden;border:1px solid var(--balance-line);border-radius:10px;background:#fff;box-shadow:var(--balance-shadow)}
+#outerBalancePage .balance-table-note{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px;padding:9px 14px;border-bottom:1px solid var(--balance-line)}
+#outerBalancePage .balance-table-note>div{display:grid;gap:3px;min-width:0}
+#outerBalancePage .balance-table-note span{color:var(--balance-muted);font-size:.77rem}
+#outerBalancePage .balance-table-note .readonly-badge{flex:none;color:var(--green)}
+#outerBalancePage .balance-table-wrap,#outerBalanceTraceDialog .balance-ledger-wrap{max-width:100%;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+#outerBalancePage .balance-table-wrap{block-size:clamp(280px,46vh,510px)}
+#outerBalancePage .balance-table,#outerBalanceTraceDialog .balance-ledger{width:100%;min-width:900px;border-collapse:separate;border-spacing:0}
+#outerBalanceTraceDialog .balance-ledger{min-width:700px}
+#outerBalancePage .balance-table :is(th,td),#outerBalanceTraceDialog .balance-ledger :is(th,td){padding:8px 10px;border-bottom:1px solid #e5ece7;font-size:.8rem;vertical-align:middle}
+#outerBalancePage .balance-table th,#outerBalanceTraceDialog .balance-ledger th{position:sticky;top:0;z-index:1;background:#f4f8f5;color:#45605a;font-weight:750}
+#outerBalancePage .balance-table :is(th,td):first-child{padding-left:14px}
+#outerBalancePage .balance-table .number,#outerBalanceTraceDialog .balance-ledger .number{text-align:right;font-variant-numeric:tabular-nums}
+#outerBalancePage td small,#outerBalanceTraceDialog td small{display:block;margin-top:2px;color:var(--balance-muted);font-size:.73rem}
+#outerBalancePage .balance-drug-name{display:block;max-width:clamp(185px,23vw,325px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#18332f;cursor:help}
+#outerBalancePage .balance-table tbody tr:hover td,#outerBalanceTraceDialog .balance-ledger tbody tr:hover td{background:#f2f8f5}
+#outerBalancePage .balance-table td[colspan]{height:95px;text-align:center;white-space:normal;color:var(--balance-muted)}
+#outerBalancePage .balance-empty span,#outerBalancePage .balance-empty strong{display:block}
+#outerBalancePage .balance-detail-button{padding:6px 9px;border:1px solid #c5dbd1;border-radius:8px;background:#f3f9f6;color:var(--green);font-weight:700;cursor:pointer;white-space:nowrap}
+#outerBalancePage .balance-detail-button:hover{background:#dceee4;border-color:#abcbbc}
+:is(#outerBalancePage,#outerBalanceTraceDialog) :is(.balance-in,.balance-positive-value){color:#08745c}
+:is(#outerBalancePage,#outerBalanceTraceDialog) :is(.balance-out,.balance-negative-value){color:#9a2525}
+:is(#outerBalancePage,#outerBalanceTraceDialog) .balance-zero-value{color:var(--balance-muted)}
+
+#outerBalanceTraceDialog{width:min(1080px,94vw);border:1px solid var(--balance-line);border-radius:12px;box-shadow:0 10px 35px #18332f35,0 24px 70px #18332f28}
+#outerBalanceTraceDialog::backdrop{background:#142d285f}
+#outerBalanceTraceDialog .outer-dialog-head{padding:15px 18px;background:var(--balance-tint);border-color:var(--balance-line)}
+#outerBalanceTraceDialog .outer-dialog-head form{padding:0}
+#outerBalanceTraceDialog h2{font-size:1.14rem}
+#outerBalanceTraceDialog .outer-dialog-body{padding:14px 18px}
+#outerBalanceTraceDialog .detail-dialog-foot{padding:10px 18px;border-color:var(--balance-line)}
+#outerBalanceTraceDialog .balance-trace-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px;padding:8px 0;background:var(--balance-tint);border:1px solid var(--balance-line);border-radius:8px}
+#outerBalanceTraceDialog .balance-trace-summary>div{display:grid;gap:3px;padding:2px 12px}
+#outerBalanceTraceDialog .balance-trace-summary>div+div{border-left:1px solid var(--balance-line)}
+#outerBalanceTraceDialog .balance-trace-summary small{color:var(--balance-muted)}
+#outerBalanceTraceDialog .balance-ledger-wrap{max-block-size:42vh}
+#outerBalanceTraceDialog .balance-ledger tr.in-period{background:#f1f8f4}
+#outerBalanceTraceDialog .balance-ledger tr.after-period{background:#fff9ef}
+#outerBalanceTraceDialog .balance-ledger td:nth-child(3){white-space:normal;overflow-wrap:anywhere}
+:is(#outerBalancePage,#outerBalanceTraceDialog) :is(button,input,select,summary,label,td){transition:color 170ms ease,background-color 170ms ease,border-color 170ms ease}
+:is(#outerBalancePage,#outerBalanceTraceDialog) :is(button,input,select,summary,.balance-table-wrap):focus-visible{outline:2px solid #387a69;outline-offset:2px}
+#outerBalancePage .balance-table-wrap:focus-visible{outline-offset:-2px}
+@media(max-width:1050px){
+  #outerBalancePage .balance-filter-card{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #outerBalancePage :is(.balance-month-picker,.balance-type-control){grid-column:span 1}
+  #outerBalancePage .balance-select-grid{grid-column:span 2}
+}
+@media(max-width:700px){
+  #outerBalancePage .balance-page-head{align-items:flex-start;flex-direction:column}
+  #outerBalancePage .balance-readonly{border:0;padding:0}
+  #outerBalancePage :is(.balance-month-picker,.balance-type-control,.balance-search,#loadOuterBalance){grid-column:span 2}
+  #outerBalancePage .balance-month-picker{grid-template-columns:minmax(0,1fr) 74px auto;padding:0;border:0}
+  #outerBalancePage .balance-select-grid,#outerBalancePage .balance-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #outerBalancePage .balance-summary-grid>div:nth-child(3){border-left:0}
+  #outerBalancePage .balance-table-note{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(#outerBalancePage,#outerBalanceTraceDialog) :is(button,input,select,summary,label,td){transition:none}
+}

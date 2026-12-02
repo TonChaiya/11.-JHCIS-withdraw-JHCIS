@@ -1,0 +1,36 @@
+/* Settings route only. Keep the single form and its native validation. */
+body:has(#settingsPage:not(.hidden)){background:#f9fbfa}
+main:has(> #settingsPage:not(.hidden)){padding-block:26px 20px}
+#settingsPage{--settings-line:#dbe6e0;--settings-muted:#506862;--settings-shadow:0 1px 2px #18332f0f,0 4px 10px -6px #18332f40;min-width:0;font-size:.875rem}
+#settingsPage .page-head{margin:0;padding:10px 0 17px;border-bottom:1px solid var(--settings-line);background:radial-gradient(ellipse at 8% 15%,#e7f2eb 0%,#f9fbfa00 62%)}
+#settingsPage .eyebrow{color:var(--green2);font-size:.73rem;letter-spacing:.08em;margin-bottom:4px}
+#settingsPage h1{font-family:inherit;font-size:clamp(1.6rem,2.5vw,2.25rem);font-weight:800;line-height:1.18;margin:0 0 5px;color:#153c32}
+#settingsPage .page-head p:not(.eyebrow){color:var(--settings-muted);font-size:.86rem}
+#settingsPage .settings-section{display:grid;grid-template-columns:minmax(195px,.33fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);padding:19px 0;border-bottom:1px solid var(--settings-line)}
+#settingsPage .settings-intro h2{margin:0 0 6px;color:#153c32;font-size:1.05rem;line-height:1.4}
+#settingsPage .notice{display:block;max-width:33ch;padding:0;border:0;border-radius:0;background:none;font-size:.77rem;line-height:1.6}
+#settingsPage .notice strong{display:block;color:var(--green2)}
+#settingsPage .settings-section:first-child .notice strong{color:#775922}
+#settingsPage .notice span{color:var(--settings-muted)}
+#settingsPage .form-grid.two{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;align-content:start}
+#settingsPage label{min-width:0;margin:0;color:#38564b;font-size:.8rem}
+#settingsPage label small{display:block;margin-top:4px;color:var(--settings-muted);font-size:.73rem;font-weight:400;line-height:1.45}
+#settingsPage input{min-width:0;min-height:36px;margin-top:4px;padding:7px 10px;border-radius:8px;color:var(--ink);font-size:.86rem}
+#settingsPage .actions{margin:0;padding-top:14px;gap:9px;flex-wrap:wrap}
+#settingsPage :is(.primary,.secondary){padding:8px 12px;min-height:36px;border-radius:8px;box-shadow:var(--settings-shadow);font-size:.82rem}
+#settingsPage .secondary:not(:disabled):hover{background:#eaf3ed;border-color:#a8c7b7}
+#settingsPage :is(input,button){scroll-margin-block:96px 24px;transition:color 170ms ease,background-color 170ms ease,border-color 170ms ease,box-shadow 170ms ease}
+#settingsPage :is(input,button):focus-visible{outline:2px solid #387a69;outline-offset:2px}
+@media(max-width:1010px){
+  #settingsPage .form-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  #settingsPage .settings-section{grid-template-columns:minmax(0,1fr);gap:11px;padding-block:14px}
+  #settingsPage .notice{max-width:none}
+}
+@media(max-width:470px){
+  #settingsPage .form-grid.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  #settingsPage :is(input,button){transition:none}
+}

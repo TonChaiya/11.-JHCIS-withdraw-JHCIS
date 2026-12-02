@@ -1,0 +1,85 @@
+/* Stock workspace and its own confirmation dialog only. */
+body:has(#stockPage:not(.hidden)){background:#f9fbfa}
+main:has(> #stockPage:not(.hidden)){padding-block:26px 16px}
+:is(#stockPage,#confirmDialog){--stock-line:#dbe6e0;--stock-muted:#506862;--stock-tint:#eaf2ec;--stock-shadow:0 1px 2px #18332f0f,0 4px 10px -6px #18332f40}
+#stockPage{min-width:0;font-size:.875rem}
+#stockPage .hero{align-items:center;gap:16px;margin:0;padding:10px 0 17px;border-bottom:1px solid var(--stock-line);background:radial-gradient(ellipse at 8% 15%,#e7f2eb 0%,#f9fbfa00 62%)}
+#stockPage .stock-heading{display:flex;align-items:center;gap:13px;min-width:0}
+#stockPage .stock-heading-mark{display:grid;place-items:center;flex:0 0 32px;height:32px;color:var(--green2)}
+#stockPage .stock-heading-mark svg{width:23px;height:23px}
+#stockPage .eyebrow{color:var(--green2);font-size:.73rem;letter-spacing:.08em;margin-bottom:4px}
+#stockPage h1{font-family:inherit;font-size:clamp(1.6rem,2.5vw,2.25rem);font-weight:800;line-height:1.18;margin:0 0 5px;color:#153c32}
+#stockPage .hero p:not(.eyebrow){color:var(--stock-muted);font-size:.86rem}
+#stockPage .hero-stat{display:flex;align-items:baseline;gap:10px;flex:none;padding:0 0 0 12px;border-left:1px solid var(--stock-line)}
+#stockPage .hero-stat strong{font-size:1.65rem;color:var(--green);font-variant-numeric:tabular-nums}
+#stockPage .hero-stat span{font-size:.78rem;color:var(--stock-muted)}
+#stockPage .issue-panel{margin:0;padding:12px 0 8px;border-top:0;border-bottom:1px solid var(--stock-line)}
+#stockPage .issue-panel-top{grid-template-columns:minmax(160px,1.1fr) minmax(145px,.65fr) minmax(145px,.6fr) minmax(175px,.8fr);gap:12px}
+#stockPage .issue-panel-top h2{font-size:1.12rem;color:#153c32}
+#stockPage .badge{min-width:23px;height:23px;padding:0 5px;font-size:.75rem;border-radius:7px;background:#e2f1e8;color:var(--green)}
+#stockPage .document-number{gap:2px 8px;padding-inline-start:12px;border-inline-start:1px solid var(--stock-line)}
+#stockPage .document-number strong{font-size:1.35rem;line-height:1.15}
+#stockPage .issue-fields{grid-template-columns:minmax(0,.62fr) minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-top:10px;padding-top:10px;border-color:var(--stock-line)}
+#stockPage .issue-panel label{min-width:0;color:#38564b;font-size:.79rem}
+#stockPage .issue-panel label small{font-size:.72rem}
+#stockPage :is(.issue-panel,.toolbar) :is(input,select,textarea){min-width:0;font:inherit;font-size:.84rem;border-radius:8px}
+#stockPage .issue-panel :is(input,select,textarea){margin-top:4px;min-height:35px;padding:7px 9px}
+#stockPage .issue-panel select{width:100%;border:1px solid #cfd9d1;color:var(--ink);background:#fff}
+#stockPage #systemDestination{background:#f0f4f1}
+#stockPage #remark{resize:vertical}
+#stockPage .selected-area{margin-top:10px;border:0;border-top:1px solid var(--stock-line);border-radius:0;overflow:visible}
+#stockPage .selected-area .empty{padding:12px 0;background:none;text-align:left}
+#stockPage .selected-list{max-height:none;overflow:visible}
+#stockPage .selected-item{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(105px,.45fr) auto;gap:12px;padding:8px 0;border-color:var(--stock-line)}
+#stockPage .selected-item>div{overflow-wrap:anywhere}
+#stockPage .selected-item button{padding:6px 10px}
+#stockPage .issue-footer{grid-template-columns:minmax(125px,.45fr) minmax(0,1fr) auto;gap:14px;margin-top:0;padding-top:9px;border-top:1px solid var(--stock-line)}
+#stockPage .issue-footer .summary{border:0;padding:4px 0}
+#stockPage #totalUnits{font-size:1.22rem;color:var(--green);font-variant-numeric:tabular-nums}
+#stockPage .issue-actions{justify-content:flex-end;flex-wrap:wrap}
+#stockPage #submitIssue{min-width:0;width:auto}
+#stockPage .form-note{text-align:left;margin:7px 0 0}
+#stockPage :is(.primary,.secondary),#confirmDialog :is(.primary,.secondary){padding:7px 10px;border-radius:8px;box-shadow:var(--stock-shadow);font-size:.82rem}
+#stockPage .catalog-toggle-row{margin:0;padding:10px 0;border-bottom:1px solid var(--stock-line)}
+#stockPage #toggleCatalog{min-width:0;white-space:nowrap}
+#stockPage .catalog{min-height:0;overflow:visible}
+#stockPage .toolbar{gap:10px;padding:9px 0;border-color:var(--stock-line)}
+#stockPage .toolbar .search{min-width:0}
+#stockPage .toolbar input{padding-block:7px}
+#stockPage .toolbar .search span{top:8px}
+#stockPage .lot-guidance{margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--stock-line);border-radius:0;background:none;color:var(--stock-muted);font-size:.77rem}
+#stockPage .lot-guidance strong{color:var(--green)}
+#stockPage .stock-list{max-height:none;overflow:visible}
+#stockPage .category-heading{padding:7px 10px;background:var(--stock-tint);color:#264b40;border-bottom:1px solid var(--stock-line)}
+#stockPage .category-heading :is(span,small){color:var(--stock-muted)}
+#stockPage .category-heading strong{font-size:.9rem}
+#stockPage .stock-row{grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,.6fr)) minmax(135px,.85fr);gap:10px;padding:9px 10px;border-bottom-color:var(--stock-line);overflow-wrap:anywhere}
+#stockPage .stock-row:not(.blocked-lot,.limited-lot):is(:hover,:focus-within){background:#edf5ef}
+#stockPage .stock-row .drug-title strong{font-size:.9rem}
+#stockPage .stock-meta small,#stockPage .row-actions span{font-size:.72rem}
+#stockPage .row-actions input{padding:6px 8px;border-radius:8px;max-width:145px}
+#stockPage .lot-movements{margin:0;padding:9px 10px;border:0;border-bottom:1px solid var(--stock-line);border-radius:0;background:#f1f7f3}
+#stockPage .movement-table-wrap{border:0;border-radius:0;overscroll-behavior:contain}
+#stockPage .movement-table :is(th,td){padding:7px 8px}
+#confirmDialog{border:1px solid var(--stock-line);border-radius:12px;box-shadow:0 10px 35px #18332f35,0 24px 70px #18332f28}
+#confirmDialog::backdrop{background:#142d285f}
+#confirmDialog form{padding:18px}
+#confirmDialog h2{color:#153c32;font-size:1.16rem;margin-bottom:8px}
+#confirmDialog .actions{margin-top:12px;padding-top:10px;border-top:1px solid var(--stock-line)}
+:is(#stockPage,#confirmDialog) :is(button,input,select,textarea,.stock-row){transition:color 170ms ease,background-color 170ms ease,border-color 170ms ease,box-shadow 170ms ease}
+:is(#stockPage,#confirmDialog) :is(button,input,select,textarea):focus-visible{outline:2px solid #387a69;outline-offset:2px}
+@media(max-width:920px){
+  #stockPage .stock-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #stockPage .issue-panel-top,#stockPage .issue-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #stockPage .issue-actions{grid-column:1/-1}
+  #stockPage .issue-footer{grid-template-columns:minmax(0,.65fr) minmax(0,1fr)}
+}
+@media(max-width:650px){
+  #stockPage .hero{flex-wrap:wrap}
+  #stockPage .hero-stat{padding-left:0;border:0}
+  #stockPage .selected-item,#stockPage .stock-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #stockPage .issue-actions{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(#stockPage,#confirmDialog) :is(button,input,select,textarea,.stock-row){transition:none}
+}

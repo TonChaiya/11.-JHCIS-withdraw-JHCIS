@@ -1,14 +1,14 @@
 # ทะเบียนเวอร์ชันไฟล์โครงการ
 
-เอกสารเวอร์ชัน: **1.9.2**
+เอกสารเวอร์ชัน: **1.10.0**
 อัปเดตล่าสุด: **2 ธันวาคม 2026**
 
 เลขด้านล่างเป็นเวอร์ชันติดตามภายในที่เริ่มนับจากสภาพระบบวันที่ 6 สิงหาคม 2026 Git history เริ่มที่ snapshot 1.8.2 commit `007a649` จึงยังใช้ Change Log ภายในอธิบายรุ่นก่อนหน้า
 
 ## เวอร์ชันรวม
 
-- Application version จาก `package.json`: **1.9.2**
-- Documentation version: **1.9.2** (baseline 1.0.0)
+- Application version จาก `package.json`: **1.10.0**
+- Documentation version: **1.10.0** (baseline 1.0.0)
 
 ### Runtime ที่ตรวจพบในเครื่องนี้
 
@@ -31,8 +31,8 @@
 | `lib/issue-anomalies.js` | 1.0.0 | ตรวจใบย้อนหลังเกินยอดปลอดภัย ล็อตติดลบ และไทม์ไลน์แบบ read-only |
 | `lib/lot-correction.js` | 1.0.0 | Preview, validation, Audit และ UPDATE Lot ของรายการจ่าย/ใบรับคู่กัน |
 | `lib/outer-balance-report.js` | 1.0.0 | คำนวณคงเหลือปลายช่วง/ปัจจุบันตามตัวกรองและ Trace แบบ read-only |
-| `package.json` | 1.9.2 | รุ่นปรับรูปลักษณ์หน้าจำหน่ายคลังย่อย |
-| `package-lock.json` | 1.9.2 | ล็อก dependency และรุ่นโปรแกรม npm |
+| `package.json` | 1.10.0 | Phase 8 รูปแบบร่วมทั้งแปดหน้า |
+| `package-lock.json` | 1.10.0 | ล็อก dependency และรุ่นโปรแกรม npm |
 | `pnpm-lock.yaml` | 1.1.0 | ล็อก multer และ xlsx |
 | `start.bat` | 1.1.1 | เปิดระบบบน Windows และตรวจหา Node.js จากหลายตำแหน่งให้เข้ากับ Laragon/Windows หลังย้ายเครื่อง |
 | `.htaccess` | 1.0.0 | Apache redirect |
@@ -42,22 +42,26 @@
 
 | ไฟล์ | เวอร์ชันติดตาม | หน้าที่โดยย่อ |
 |---|---:|---|
-| `public/index.html` | 1.9.2 | ปรับโครงสร้างหัวข้อ ตัวกรอง แถบสรุป และตะกร้าหน้าจำหน่าย |
+| `public/index.html` | 1.10.0 | โหลด CSS รูปแบบร่วมหลัง CSS เฉพาะหน้า |
+| `public/issue-history.css` | 1.0.0 | พื้นผิวต่อเนื่อง ตารางหัวติด และ dialog แบบ scoped |
 | `public/app.js` | 1.2.0 | เลือกเองหลายล็อตต่างวันหมดอายุและจำร่างแยกล็อต |
 | `public/invc.js` | 1.2.1 | ไม่ใช้ข้อมูล HostXP เติมผู้รับ/ปลายทางใบเบิก |
-| `public/invc.css` | 1.2.0 | รูปแบบคำเตือนและปุ่มจับคู่ยาจากรายการนำเข้า |
+| `public/invc.css` | 1.3.0 | พื้นผิวต่อเนื่อง หัวตารางติด และกล่อง preview/คู่ยาแบบ scoped |
 | `public/outer-store.js` | 1.2.2 | เพิ่มคลาสสถานะการแสดงผลและ aria-pressed ของแท็บ |
 | `public/outer-store.css` | 1.2.0 | รูปลักษณ์พื้นที่ทำงานใหม่และ reduced motion แบบมีสโคป |
 | `public/negative-stock.js` | 1.1.0 | แปลงเดือน/ปี พ.ศ. และแสดงยอดยกมา รับ จ่าย คงเหลือ |
-| `public/negative-stock.css` | 1.1.0 | รูปแบบตัวเลือกเดือน สรุปสี่ช่อง และบัญชีรายเดือน |
+| `public/negative-stock.css` | 1.2.3 | ลดการเลื่อนซ้อนในรายงานและรายละเอียดโดยรักษาหัวตารางติด |
 | `public/issue-anomalies.js` | 1.1.3 | เพิ่ม title ชื่อยาเต็มสำหรับ tooltip |
-| `public/issue-anomalies.css` | 1.1.2 | จำกัดความกว้างชื่อยาและตัดท้ายด้วย ellipsis |
+| `public/issue-anomalies.css` | 1.2.0 | พื้นผิวต่อเนื่อง แท็บขีดเส้นใต้ หัวตารางติด และ dialog แบบ scoped |
 | `public/outer-balance-report.js` | 1.0.2 | ไม่โหลดอัตโนมัติ เปิดค้นหาเมื่อเลือกครบ และจัดการ multi-select dropdown |
-| `public/outer-balance-report.css` | 1.0.2 | เพิ่มเส้นขอบ focus และรูปแบบดรอปดาวน์หลายตัวเลือก |
+| `public/outer-balance-report.css` | 1.1.0 | ตัวกรองและแถบสรุปกระชับ หัวตารางติดด้านบน และสไตล์รายละเอียดแบบ scoped |
 | `public/downloads/disp_Import_sample.xlsx` | 1.0.1 | ช่อง HostXP ว่างและคำแนะนำระบุว่าไม่ถูกนำไปใช้ |
 | `public/downloads/drugs_code_map_template.xlsx` | 1.0.1 | re-export พร้อมชุด template โดยเนื้อหาคู่ยาเดิมไม่เปลี่ยน |
 | `public/styles.css` | 1.0.0 | รูปแบบหน้าจอหลัก |
 | `public/units.css` | 1.0.0 | รูปแบบหน่วยและล็อต |
+| `public/stock-withdrawal.css` | 1.0.0 | พื้นผิวต่อเนื่องเฉพาะหน้าคลังยา ใบเบิก และกล่องยืนยัน |
+| `public/settings.css` | 1.0.0 | พื้นผิวต่อเนื่องเฉพาะหน้าตั้งค่า |
+| `public/workspace.css` | 1.0.0 | รูปแบบร่วม เมนู และพื้นที่ต่อเนื่องของสองหน้าคลังนอก |
 | `test/validation.test.js` | 1.2.0 | ทดสอบรหัสเดียวสามล็อตต่างวันหมดอายุและบล็อกวันซ้ำ |
 | `test/invc.test.js` | 1.1.2 | ทดสอบว่า HostXP code ต่างกันยังรวมตาม WORKING_CODE |
 | `test/outer-store.test.js` | 1.1.1 | ตรวจประเภทจริงใน response |
@@ -66,7 +70,7 @@
 | `test/negative-stock.test.js` | 1.1.0 | เพิ่มทดสอบช่วงเดือน พร้อมรอบติดลบและการไม่มี mutation |
 | `test/issue-anomalies.test.js` | 1.1.0 | เพิ่มทดสอบยอดปลายทาง validation เหตุผล และขอบเขต UPDATE |
 | `test/outer-balance-report.test.js` | 1.0.1 | เพิ่ม regression test ว่าต้องเลือกตัวกรองและกดค้นหาเอง |
-| `README.md` | 1.8.2 | สรุปรูปลักษณ์หน้าจำหน่ายรุ่น 1.9.2 |
+| `README.md` | 1.9.0 | สรุป Phase 8 รูปแบบร่วมทั้งแปดหน้า |
 | `AGENTS.md` | 1.0.1 | ปรับขอบเขตกติกาให้ตรงกับพาธใหม่ |
 | `C:\laragon\usr\Procfile` | environment | ปัจจุบันไม่มีรายการ autorun ของโครงการ |
 

@@ -1,0 +1,72 @@
+/* Issue History and its two dialogs only. */
+:is(#historyPage,#issueDetailDialog,#deleteIssueDialog) {
+  --history-line:#dbe6e0;
+  --history-muted:#506862;
+  --history-tint:#eaf2ec;
+  --history-shadow:0 1px 2px #18332f0f,0 4px 10px -6px #18332f40;
+}
+main:has(> #historyPage:not(.hidden)){padding-block:26px 16px}
+#historyPage{position:relative;isolation:isolate;min-width:0;font-size:.875rem}
+#historyPage::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#f9fbfa}
+#historyPage .page-head{align-items:center;gap:16px;margin:0;padding:10px 0 17px;border-bottom:1px solid var(--history-line);background:radial-gradient(ellipse at 8% 15%,#e7f2eb 0%,#f9fbfa00 62%)}
+#historyPage .history-heading{display:flex;align-items:center;gap:13px;min-width:0}
+#historyPage .history-heading-mark{display:grid;place-items:center;flex:0 0 32px;height:32px;color:var(--green2)}
+#historyPage .history-heading-mark svg{width:23px;height:23px}
+:is(#historyPage,#issueDetailDialog,#deleteIssueDialog) .eyebrow{color:var(--green2);font-size:.73rem;letter-spacing:.08em;margin-bottom:4px}
+#historyPage h1{font-family:inherit;font-size:clamp(1.6rem,2.5vw,2.25rem);font-weight:800;line-height:1.18;margin:0 0 5px;color:#153c32}
+#historyPage .page-head p:not(.eyebrow){color:var(--history-muted);font-size:.86rem}
+#historyPage #refreshHistory{flex:none;white-space:nowrap}
+#historyPage .table-card{max-width:100%}
+#historyPage table,#issueDetailDialog .detail-table{border-collapse:separate;border-spacing:0;min-width:740px}
+#historyPage :is(th,td),#issueDetailDialog .detail-table :is(th,td){padding:9px 12px;border-bottom:1px solid var(--history-line);font-size:.83rem;vertical-align:middle}
+#historyPage th,#issueDetailDialog .detail-table th{background:var(--history-tint);color:#264b40;font-weight:800}
+#historyPage td:is(:nth-child(4),:last-child),#issueDetailDialog .detail-table td:first-child{white-space:normal;overflow-wrap:anywhere}
+#historyPage :is(th,td):nth-child(5),#issueDetailDialog .detail-table :is(th,td):nth-child(n+3):nth-child(-n+7){text-align:right;font-variant-numeric:tabular-nums}
+#historyPage :is(th,td):last-child{width:30%}
+#historyPage td[colspan="7"]{width:auto;text-align:center;padding:24px 12px;color:var(--history-muted)}
+#historyPage tbody tr:nth-child(even) td:not([colspan]),#issueDetailDialog tbody tr:nth-child(even) td{background:#f3f7f4}
+#historyPage tbody tr:is(:hover,:focus-within) td:not([colspan]),#issueDetailDialog tbody tr:is(:hover,:focus-within) td{background:#e8f2ec}
+#historyPage .issue-detail-button{border:1px solid #c5dbd1;border-radius:8px;background:#f3f9f6;padding:5px 8px;line-height:1.1}
+#historyPage .issue-detail-button span{margin-top:4px;text-decoration:none}
+#historyPage :is(.issue-detail-button,.secondary):hover{background:#e5f1e9;border-color:#abcbbc}
+#historyPage :is(.issue-detail-button,.secondary),:is(#issueDetailDialog,#deleteIssueDialog) :is(.secondary,.danger-button){box-shadow:var(--history-shadow)}
+
+:is(#issueDetailDialog,#deleteIssueDialog){border:1px solid var(--history-line);border-radius:12px;box-shadow:0 10px 35px #18332f35,0 24px 70px #18332f28}
+:is(#issueDetailDialog,#deleteIssueDialog)::backdrop{background:#142d285f}
+#issueDetailDialog .detail-dialog-head{align-items:center;gap:12px;padding:15px 18px;background:#f2f8f5;border-color:var(--history-line)}
+:is(#issueDetailDialog,#deleteIssueDialog) h2{font-size:1.16rem;line-height:1.32;color:#153c32}
+#issueDetailDialog .detail-dialog-body{padding:12px 18px;overscroll-behavior:contain}
+#issueDetailDialog .detail-meta{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--history-line)}
+#issueDetailDialog .detail-meta div{min-width:0;padding:2px 12px;background:none;border-radius:0;overflow-wrap:anywhere}
+#issueDetailDialog .detail-meta div:first-child{padding-left:0}
+#issueDetailDialog .detail-meta div+div{border-left:1px solid var(--history-line)}
+#issueDetailDialog .detail-meta :is(strong,small){font-size:.8rem}
+#issueDetailDialog .detail-table-wrap{border:0;border-radius:0}
+#issueDetailDialog .detail-summary{padding:10px 0 0;font-size:.82rem}
+#issueDetailDialog .detail-remark{padding:8px 0;border-top:1px solid var(--history-line);border-radius:0;background:none;font-size:.83rem;overflow-wrap:anywhere}
+#issueDetailDialog .detail-dialog-foot{padding:10px 18px;border-color:var(--history-line)}
+#issueDetailDialog .delete-item-button{padding:5px 7px;color:#963c34;text-underline-offset:2px}
+#issueDetailDialog .delete-item-button:hover{background:#faede9}
+#deleteIssueDialog .delete-dialog-content{padding:20px}
+#deleteIssueDialog .delete-check{font-size:.86rem}
+#deleteIssueDialog .delete-warning{border-left:3px solid #ca962e;background:#fff7e3}
+#deleteIssueDialog .delete-blocked{border-left:3px solid #ba5149;background:#fff0ed}
+#deleteIssueDialog .delete-actions{padding-top:12px;border-top:1px solid var(--history-line)}
+:is(#historyPage,#issueDetailDialog,#deleteIssueDialog) button{font-size:.82rem}
+:is(#historyPage,#issueDetailDialog,#deleteIssueDialog) :is(button,td){transition:color 170ms ease,background-color 170ms ease,border-color 170ms ease,box-shadow 170ms ease}
+:is(#historyPage,#issueDetailDialog,#deleteIssueDialog) :is(button,.table-card):focus-visible{outline:2px solid #387a69;outline-offset:2px}
+@media(min-width:950px){
+  #historyPage .table-card,#issueDetailDialog .detail-table-wrap{overflow:visible}
+  #historyPage th,#issueDetailDialog .detail-table th{position:sticky;z-index:1}
+  #historyPage th{top:76px}
+  #issueDetailDialog .detail-table th{top:0}
+  #historyPage .issue-detail-button{scroll-margin-block-start:120px}
+}
+@media(max-width:680px){
+  #historyPage .page-head{align-items:flex-start;flex-wrap:wrap}
+  #issueDetailDialog .detail-meta{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}
+  #issueDetailDialog .detail-meta div:nth-child(3){border-left:0;padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(#historyPage,#issueDetailDialog,#deleteIssueDialog) :is(button,td){transition:none}
+}

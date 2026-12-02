@@ -8,11 +8,15 @@
   <meta name="description" content="ระบบเบิกยาจากคลังยาในเข้าสู่คลังยานอก JHCIS">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/units.css">
-  <link rel="stylesheet" href="/invc.css">
+  <link rel="stylesheet" href="/invc.css?v=1.9.7">
   <link rel="stylesheet" href="/outer-store.css?v=1.9.2">
-  <link rel="stylesheet" href="/negative-stock.css">
-  <link rel="stylesheet" href="/outer-balance-report.css">
-  <link rel="stylesheet" href="/issue-anomalies.css">
+  <link rel="stylesheet" href="/negative-stock.css?v=1.9.4-uat4">
+  <link rel="stylesheet" href="/outer-balance-report.css?v=1.9.3">
+  <link rel="stylesheet" href="/issue-anomalies.css?v=1.9.6">
+  <link rel="stylesheet" href="/issue-history.css?v=1.9.5">
+  <link rel="stylesheet" href="/stock-withdrawal.css?v=1.9.8">
+  <link rel="stylesheet" href="/settings.css?v=1.9.9">
+  <link rel="stylesheet" href="/workspace.css?v=1.10.0">
 </head>
 <body>
   <header class="topbar">
@@ -36,15 +40,18 @@
   <main>
     <section id="stockPage" class="page">
       <div class="hero">
-        <div>
+        <div class="stock-heading">
+          <span class="stock-heading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v11H4zM3 4h18v5H3zM9 13h6"/></svg></span>
+          <div>
           <p class="eyebrow">คลังยาใน</p>
           <h1>เลือกยาที่ต้องการเบิก</h1>
           <p>แสดงเฉพาะล็อตที่มีคงเหลือ เรียงตามวันหมดอายุก่อน</p>
+          </div>
         </div>
         <div class="hero-stat"><strong id="stockCount">—</strong><span>ล็อตพร้อมเบิก</span></div>
       </div>
 
-      <form id="issueForm" class="issue-panel card">
+      <form id="issueForm" class="issue-panel">
         <div class="issue-panel-top">
           <div><p class="eyebrow">ใบเบิกใหม่</p><h2>รายการที่เลือก <span id="cartCount" class="badge">0</span></h2></div>
           <div class="document-number"><span>เลขที่ใบเบิก</span><strong id="nextOutNo">—</strong><small>เลขจริงจะยืนยันเมื่อบันทึก</small></div>
@@ -78,7 +85,7 @@
         <span>เปิดเมื่อต้องการค้นหาหรือเพิ่มยาในใบเบิก</span>
       </div>
       <div id="catalogPanel" class="workspace hidden">
-        <section class="catalog card">
+        <section class="catalog" aria-label="รายการคลังยาพร้อมเบิก">
           <div class="toolbar">
             <label class="search"><span>ค้นหา</span><input id="searchInput" type="search" placeholder="ชื่อยา รหัสยา หรือ Lot No."></label>
             <button id="refreshStock" class="secondary" type="button">โหลดใหม่</button>
@@ -92,16 +99,16 @@
     </section>
 
     <section id="importPage" class="page hidden">
-      <div class="page-head"><div><p class="eyebrow">INVC → JHCIS</p><h1>นำเข้ารายการเบิกจาก Excel</h1><p>รวม WORKING_CODE ที่ซ้ำ เทียบรหัสยา และตรวจจำนวนกล่องก่อนส่งเข้าใบเบิก</p></div></div>
+      <div class="page-head"><div class="import-heading"><span class="import-heading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14h6m-3-3v6"/></svg></span><div><p class="eyebrow">INVC → JHCIS</p><h1>นำเข้ารายการเบิกจาก Excel</h1><p>รวม WORKING_CODE ที่ซ้ำ เทียบรหัสยา และตรวจจำนวนกล่องก่อนส่งเข้าใบเบิก</p></div></div></div>
       <div class="import-grid">
-        <form id="invcImportForm" class="card import-card">
+        <form id="invcImportForm" class="import-card">
           <h2>1. เลือกไฟล์ disp_Import</h2>
           <label class="file-field">ไฟล์ .xls หรือ .xlsx<input id="invcFile" name="file" type="file" accept=".xls,.xlsx" required></label>
           <a class="download-link" href="/downloads/disp_Import_sample.xlsx" download>ดาวน์โหลดไฟล์ตัวอย่าง disp_Import.xlsx</a>
           <p>ระบบจะใช้วันที่ใบเบิกปัจจุบัน <strong id="invcOutDate">—</strong> เพื่อตรวจล็อตและยอดย้อนหลัง</p>
           <button id="previewInvc" class="primary" type="submit">อ่านและตรวจสอบไฟล์</button>
         </form>
-        <div class="card import-card mapping-card">
+        <div class="import-card mapping-card">
           <h2>ฐานข้อมูลจับคู่รหัสยา</h2>
           <div id="mappingStats" class="mapping-stats">กำลังตรวจสอบตาราง web_drug_code_map…</div>
           <p>ข้อมูลเก็บใน MySQL ของ Laragon ฐาน <code>jhcis_drug_web</code> (ค่าเริ่มต้น) ตาราง <code>web_drug_code_map</code> และเปิดแก้ได้จาก phpMyAdmin โดยไม่สร้างตารางใน <code>jhcisdb</code></p>
@@ -115,17 +122,17 @@
           </div>
         </div>
       </div>
-      <section class="card mapping-list-card">
+      <section class="mapping-list-card">
         <div class="mapping-list-head">
           <div><p class="eyebrow">รายการจับคู่ปัจจุบัน</p><h2>WORKING_CODE (INVC) → DRUGCODE (JHCIS)</h2></div>
           <div class="mapping-list-tools"><input id="mappingSearch" type="search" placeholder="ค้นหารหัสหรือชื่อยา"><button id="refreshMappings" class="secondary" type="button">โหลดใหม่</button></div>
         </div>
-        <div class="import-table-wrap"><table class="import-table mapping-table"><thead><tr><th>รหัส INVC</th><th>รหัส JHCIS</th><th>ชื่อยา</th><th>สถานะ</th><th>แก้ไขล่าสุด</th><th></th></tr></thead><tbody id="mappingListBody"><tr><td colspan="6">กำลังโหลดรายการ…</td></tr></tbody></table></div>
+        <div class="import-table-wrap" tabindex="0" role="region" aria-label="ตารางจับคู่รหัสยา"><table class="import-table mapping-table"><thead><tr><th>รหัส INVC</th><th>รหัส JHCIS</th><th>ชื่อยา</th><th>สถานะ</th><th>แก้ไขล่าสุด</th><th></th></tr></thead><tbody id="mappingListBody"><tr><td colspan="6">กำลังโหลดรายการ…</td></tr></tbody></table></div>
       </section>
-      <section id="invcPreviewPanel" class="card import-preview hidden">
+      <section id="invcPreviewPanel" class="import-preview hidden">
         <div class="import-preview-head"><div><p class="eyebrow">ตรวจสอบก่อนนำเข้าใบเบิก</p><h2 id="invcPreviewTitle">ผลการตรวจสอบ</h2><p id="invcPreviewSummary"></p></div><button id="applyInvcItems" class="primary" type="button" disabled>นำรายการพร้อมเบิกขึ้นใบเบิก</button></div>
         <div id="invcBlockedNotice" class="notice import-warning hidden"></div>
-        <div class="import-table-wrap"><table class="import-table"><thead><tr><th>รหัส INVC / JHCIS</th><th>ชื่อยา</th><th>QTY_DISP รวม</th><th>ขนาดบรรจุ</th><th>จำนวนกล่อง/ล็อต</th><th>สถานะ</th><th></th></tr></thead><tbody id="invcPreviewBody"></tbody></table></div>
+        <div class="import-table-wrap" tabindex="0" role="region" aria-label="ตารางตรวจสอบรายการนำเข้า"><table class="import-table"><thead><tr><th>รหัส INVC / JHCIS</th><th>ชื่อยา</th><th>QTY_DISP รวม</th><th>ขนาดบรรจุ</th><th>จำนวนกล่อง/ล็อต</th><th>สถานะ</th><th></th></tr></thead><tbody id="invcPreviewBody"></tbody></table></div>
       </section>
 
       <div id="mappingFormModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mappingFormTitle">
@@ -226,11 +233,14 @@
 
     <section id="negativeStockPage" class="page hidden">
       <div class="page-head negative-page-head">
-        <div><p class="eyebrow">คลังยานอก JHCIS</p><h1>ตรวจรายการยาติดลบ</h1><p>ตรวจยอดรับเข้า–จ่ายออกย้อนหลัง และดูวันที่เริ่มติดลบรอบปัจจุบัน โดยไม่แก้ไขหรือปิดกั้นการจ่ายยาใน JHCIS</p></div>
+        <div class="negative-heading">
+          <span class="negative-heading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 9l4 4 4-3m-4 6h4"/></svg></span>
+          <div><p class="eyebrow">คลังยานอก JHCIS</p><h1>ตรวจรายการยาติดลบ</h1><p>ตรวจยอดรับเข้า–จ่ายออกย้อนหลัง และดูวันที่เริ่มติดลบรอบปัจจุบัน โดยไม่แก้ไขหรือปิดกั้นการจ่ายยาใน JHCIS</p></div>
+        </div>
         <div class="negative-readonly"><strong>อ่านข้อมูลเท่านั้น</strong><span>drugtype 01, 04, 10 · drugflag=1</span></div>
       </div>
 
-      <form id="negativeReportForm" class="card negative-filter-card">
+      <form id="negativeReportForm" class="negative-filter-card" aria-label="ตัวกรองรายการยาติดลบ">
         <div class="negative-month-picker">
           <label>เลือกเดือน<select id="negativeMonth"><option value="1">มกราคม</option><option value="2">กุมภาพันธ์</option><option value="3">มีนาคม</option><option value="4">เมษายน</option><option value="5">พฤษภาคม</option><option value="6">มิถุนายน</option><option value="7">กรกฎาคม</option><option value="8">สิงหาคม</option><option value="9">กันยายน</option><option value="10">ตุลาคม</option><option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option></select></label>
           <label>ปี พ.ศ.<input id="negativeBuddhistYear" type="number" min="2400" max="2700" step="1" required></label>
@@ -242,26 +252,29 @@
         <button id="loadNegativeReport" class="primary" type="submit">ตรวจรายการติดลบ</button>
       </form>
 
-      <div class="negative-summary-grid">
-        <div class="card"><span>ยาที่อยู่ในเงื่อนไข</span><strong id="negativeEligible">—</strong></div>
-        <div class="card danger"><span>ยอดยกมาติดลบ</span><strong id="negativeOpeningCount">—</strong></div>
-        <div class="card danger"><span>คงเหลือติดลบ</span><strong id="negativeCount">—</strong></div>
-        <div class="card"><span>ช่วงรายงาน</span><strong id="negativeAsOf">—</strong></div>
-      </div>
+      <dl class="negative-summary-grid" aria-label="สรุปรายการยาติดลบ">
+        <div><dt>ยาที่อยู่ในเงื่อนไข</dt><dd id="negativeEligible">—</dd></div>
+        <div class="danger"><dt>ยอดยกมาติดลบ</dt><dd id="negativeOpeningCount">—</dd></div>
+        <div class="danger"><dt>คงเหลือติดลบ</dt><dd id="negativeCount">—</dd></div>
+        <div><dt>ช่วงรายงาน</dt><dd id="negativeAsOf">—</dd></div>
+      </dl>
 
-      <section class="card negative-report-card">
-        <div class="negative-table-note"><div><strong>แสดงเฉพาะรายการที่คงเหลือปลายช่วงติดลบ</strong><span id="negativeNotice">เลือกเดือนแล้วกดตรวจรายการติดลบ</span></div><span class="readonly-badge">สูตรเดียวกับรายงานรับ–จ่าย JHCIS · อ่านอย่างเดียว</span></div>
-        <div class="negative-table-wrap"><table class="negative-table"><thead><tr><th>ชื่อยา</th><th>ประเภท</th><th>ยอดยกมา</th><th>รับเดือนนี้</th><th>จ่ายเดือนนี้</th><th>คงเหลือ</th><th>เริ่มติดลบตั้งแต่</th><th></th></tr></thead><tbody id="negativeReportBody"><tr><td colspan="8" class="empty compact">ยังไม่ได้ตรวจสอบข้อมูล</td></tr></tbody></table></div>
+      <section class="negative-report-card" aria-label="ผลการตรวจรายการยาติดลบ">
+        <div class="negative-table-note"><div><strong>แสดงเฉพาะรายการที่คงเหลือปลายช่วงติดลบ</strong><span id="negativeNotice" role="status">เลือกเดือนแล้วกดตรวจรายการติดลบ</span></div><span class="readonly-badge">สูตรเดียวกับรายงานรับ–จ่าย JHCIS · อ่านอย่างเดียว</span></div>
+        <div class="negative-table-wrap" tabindex="0" role="region" aria-label="ตารางยอดยาติดลบ"><table class="negative-table"><thead><tr><th scope="col">ชื่อยา</th><th scope="col">ประเภท</th><th scope="col" class="number">ยอดยกมา</th><th scope="col" class="number">รับเดือนนี้</th><th scope="col" class="number">จ่ายเดือนนี้</th><th scope="col" class="number">คงเหลือ</th><th scope="col">เริ่มติดลบตั้งแต่</th><th scope="col"></th></tr></thead><tbody id="negativeReportBody"><tr><td colspan="8" class="empty compact">ยังไม่ได้ตรวจสอบข้อมูล</td></tr></tbody></table></div>
       </section>
     </section>
 
     <section id="outerBalancePage" class="page hidden">
       <div class="page-head balance-page-head">
-        <div><p class="eyebrow">รายงานคลังยานอก JHCIS</p><h1>ตรวจคงเหลือคลังนอก</h1><p>เลือกประเภทและสถานะยา ดูยอดยกมา รับ จ่าย คงเหลือปลายช่วง และยอดปัจจุบัน</p></div>
+        <div class="balance-heading">
+          <span class="balance-heading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 15v2m4-5v5m4-9v9"/></svg></span>
+          <div><p class="eyebrow">รายงานคลังยานอก JHCIS</p><h1>ตรวจคงเหลือคลังนอก</h1><p>เลือกประเภทและสถานะยา ดูยอดยกมา รับ จ่าย คงเหลือปลายช่วง และยอดปัจจุบัน</p></div>
+        </div>
         <div class="balance-readonly"><strong>อ่านข้อมูลเท่านั้น</strong><span>ไม่แก้ไขและไม่เขียนข้อมูล JHCIS</span></div>
       </div>
 
-      <form id="outerBalanceForm" class="card balance-filter-card">
+      <form id="outerBalanceForm" class="balance-filter-card" aria-label="ตัวกรองรายงานคลังนอก">
         <div class="balance-month-picker">
           <label>เดือน<select id="outerBalanceMonth" required><option value="">— เลือกเดือน —</option><option value="1">มกราคม</option><option value="2">กุมภาพันธ์</option><option value="3">มีนาคม</option><option value="4">เมษายน</option><option value="5">พฤษภาคม</option><option value="6">มิถุนายน</option><option value="7">กรกฎาคม</option><option value="8">สิงหาคม</option><option value="9">กันยายน</option><option value="10">ตุลาคม</option><option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option></select></label>
           <label>ปี พ.ศ.<input id="outerBalanceBuddhistYear" type="number" min="2400" max="2700" step="1" placeholder="เช่น 2569" required></label>
@@ -285,79 +298,92 @@
         <button id="loadOuterBalance" class="primary" type="submit" disabled>ค้นหาและคำนวณรายงาน</button>
       </form>
 
-      <div class="balance-summary-grid">
-        <div class="card"><span>รายการตามตัวกรอง</span><strong id="outerBalanceTotal">—</strong></div>
-        <div class="card positive"><span>คงเหลือมากกว่าศูนย์</span><strong id="outerBalancePositive">—</strong></div>
-        <div class="card zero"><span>คงเหลือเป็นศูนย์</span><strong id="outerBalanceZero">—</strong></div>
-        <div class="card negative"><span>คงเหลือติดลบ</span><strong id="outerBalanceNegative">—</strong></div>
-      </div>
+      <dl class="balance-summary-grid" aria-label="สรุปยอดคงเหลือคลังนอก">
+        <div><dt>รายการตามตัวกรอง</dt><dd id="outerBalanceTotal">—</dd></div>
+        <div class="positive"><dt>คงเหลือมากกว่าศูนย์</dt><dd id="outerBalancePositive">—</dd></div>
+        <div class="zero"><dt>คงเหลือเป็นศูนย์</dt><dd id="outerBalanceZero">—</dd></div>
+        <div class="negative"><dt>คงเหลือติดลบ</dt><dd id="outerBalanceNegative">—</dd></div>
+      </dl>
 
-      <section class="card balance-report-card">
-        <div class="balance-table-note"><div><strong>ยอดคงเหลือคลังนอก</strong><span id="outerBalanceNotice">เลือกตัวกรองแล้วกดดึงรายงาน</span></div><span class="readonly-badge">ยอดปลายช่วง + ยอดปัจจุบัน · อ่านอย่างเดียว</span></div>
-        <div class="balance-table-wrap"><table class="balance-table"><thead><tr><th>รายการยา</th><th>ประเภท</th><th>ยอดยกมา</th><th>รับในช่วง</th><th>จ่ายบริการ</th><th>นำออกอื่นสุทธิ</th><th>คงเหลือปลายช่วง</th><th>คงเหลือปัจจุบัน</th><th></th></tr></thead><tbody id="outerBalanceBody"><tr><td colspan="9" class="empty compact">ยังไม่ได้ดึงรายงาน</td></tr></tbody></table></div>
+      <section class="balance-report-card" aria-label="ผลรายงานคงเหลือคลังนอก">
+        <div class="balance-table-note"><div><strong>ยอดคงเหลือคลังนอก</strong><span id="outerBalanceNotice" role="status">เลือกตัวกรองแล้วกดดึงรายงาน</span></div><span class="readonly-badge">ยอดปลายช่วง + ยอดปัจจุบัน · อ่านอย่างเดียว</span></div>
+        <div class="balance-table-wrap" tabindex="0" role="region" aria-label="ตารางยอดคงเหลือคลังนอก"><table class="balance-table"><thead><tr><th scope="col">รายการยา</th><th scope="col">ประเภท</th><th scope="col" class="number">ยอดยกมา</th><th scope="col" class="number">รับในช่วง</th><th scope="col" class="number">จ่ายบริการ</th><th scope="col" class="number">นำออกอื่นสุทธิ</th><th scope="col" class="number">คงเหลือปลายช่วง</th><th scope="col" class="number">คงเหลือปัจจุบัน</th><th scope="col"></th></tr></thead><tbody id="outerBalanceBody"><tr><td colspan="9" class="empty compact">ยังไม่ได้ดึงรายงาน</td></tr></tbody></table></div>
       </section>
     </section>
 
     <section id="issueAnomaliesPage" class="page hidden">
       <div class="page-head anomaly-page-head">
-        <div><p class="eyebrow">คลังยาใหญ่ JHCIS</p><h1>ตรวจเบิกผิดปกติ</h1><p>ค้นหาใบเบิกย้อนหลังที่ชนกับรายการซึ่งสร้างไว้ก่อนแล้ว และล็อตที่ยอดรับ–จ่ายปัจจุบันติดลบ</p></div>
+        <div class="anomaly-heading"><span class="anomaly-heading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM7 13h3l2-4 2 7 2-3h1"/></svg></span><div><p class="eyebrow">คลังยาใหญ่ JHCIS</p><h1>ตรวจเบิกผิดปกติ</h1><p>ค้นหาใบเบิกย้อนหลังที่ชนกับรายการซึ่งสร้างไว้ก่อนแล้ว และล็อตที่ยอดรับ–จ่ายปัจจุบันติดลบ</p></div></div>
         <div class="anomaly-readonly"><strong>อ่านข้อมูลเท่านั้น</strong><span>ไม่ลบ ไม่แก้ยอด และไม่เขียน JHCIS</span></div>
       </div>
 
-      <div class="card anomaly-toolbar">
+      <div class="anomaly-toolbar">
         <label>ค้นหาชื่อยา รหัส Lot หรือเลขเอกสาร<input id="anomalySearch" type="search" placeholder="เช่น P214, 23135 หรือ S6900248"></label>
         <button id="refreshAnomalies" class="primary" type="button">ตรวจสอบใหม่</button>
       </div>
 
-      <div class="anomaly-summary-grid">
-        <div class="card danger"><span>ใบเบิกย้อนหลังน่าสงสัย</span><strong id="anomalyDocumentCount">—</strong></div>
-        <div class="card danger"><span>รายการในใบที่น่าสงสัย</span><strong id="anomalyRowCount">—</strong></div>
-        <div class="card warning"><span>ล็อตคงเหลือติดลบ</span><strong id="anomalyNegativeLotCount">—</strong></div>
-      </div>
+      <dl class="anomaly-summary-grid" aria-label="สรุปรายการผิดปกติ">
+        <div class="danger"><dt>ใบเบิกย้อนหลังน่าสงสัย</dt><dd id="anomalyDocumentCount">—</dd></div>
+        <div class="danger"><dt>รายการในใบที่น่าสงสัย</dt><dd id="anomalyRowCount">—</dd></div>
+        <div class="warning"><dt>ล็อตคงเหลือติดลบ</dt><dd id="anomalyNegativeLotCount">—</dd></div>
+      </dl>
 
-      <section class="card anomaly-report-card">
+      <section class="anomaly-report-card" aria-label="ผลตรวจการเบิกผิดปกติ">
         <div class="anomaly-tabs" role="tablist" aria-label="ประเภทความผิดปกติ">
           <button class="active" type="button" data-anomaly-tab="backdated">เบิกย้อนหลังชนรายการเดิม</button>
           <button type="button" data-anomaly-tab="negative">ล็อตคงเหลือติดลบ</button>
         </div>
-        <div class="anomaly-notice"><strong id="anomalyNotice">กำลังตรวจสอบข้อมูล…</strong><span>ผล “น่าจะมาจาก JHCIS” เป็นการประเมินจากลำดับเอกสารและลายเซ็นของเว็บ ต้องเปิด Timeline ยืนยันก่อนดำเนินการ</span></div>
-        <div class="anomaly-table-wrap"><table class="anomaly-table"><thead id="anomalyTableHead"></thead><tbody id="anomalyTableBody"><tr><td class="empty compact">กำลังโหลด…</td></tr></tbody></table></div>
+        <div class="anomaly-notice"><strong id="anomalyNotice" role="status">กำลังตรวจสอบข้อมูล…</strong><span>ผล “น่าจะมาจาก JHCIS” เป็นการประเมินจากลำดับเอกสารและลายเซ็นของเว็บ ต้องเปิด Timeline ยืนยันก่อนดำเนินการ</span></div>
+        <div class="anomaly-table-wrap" tabindex="0" role="region" aria-label="ตารางตรวจการเบิกผิดปกติ"><table class="anomaly-table"><thead id="anomalyTableHead"></thead><tbody id="anomalyTableBody"><tr><td class="empty compact">กำลังโหลด…</td></tr></tbody></table></div>
       </section>
     </section>
 
     <section id="historyPage" class="page hidden">
-      <div class="page-head"><div><p class="eyebrow">ตรวจสอบย้อนหลัง</p><h1>ประวัติการเบิกจากคลังใหญ่</h1></div><button id="refreshHistory" class="secondary">โหลดใหม่</button></div>
-      <div class="card table-card"><table><thead><tr><th>ใบเบิก</th><th>ประเภท</th><th>วันที่</th><th>เลขที่จริง</th><th>รายการ</th><th>ใบรับคลังนอก</th><th>หมายเหตุ</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+      <div class="page-head">
+        <div class="history-heading"><span class="history-heading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/></svg></span>
+          <div><p class="eyebrow">ตรวจสอบย้อนหลัง</p><h1>ประวัติการเบิกจากคลังใหญ่</h1><p>เปิดใบเบิกเพื่อดูรายการยาและผลกระทบก่อนลบ</p></div></div>
+        <button id="refreshHistory" class="secondary">โหลดใหม่</button>
+      </div>
+      <div class="table-card" tabindex="0" role="region" aria-label="ตารางประวัติการเบิก"><table><thead><tr><th scope="col">ใบเบิก</th><th scope="col">ประเภท</th><th scope="col">วันที่</th><th scope="col">เลขที่จริง</th><th scope="col">รายการ</th><th scope="col">ใบรับคลังนอก</th><th scope="col">หมายเหตุ</th></tr></thead><tbody id="historyBody"></tbody></table></div>
     </section>
 
     <section id="settingsPage" class="page hidden">
       <div class="page-head"><div><p class="eyebrow">การเชื่อมต่อ</p><h1>ตั้งค่าฐานข้อมูล JHCIS</h1><p>ใช้เมื่อติดตั้งเว็บที่เครื่องอื่นหรือย้ายฐานข้อมูล</p></div></div>
-      <form id="settingsForm" class="settings-card card">
-        <div class="notice"><strong>ไม่มีระบบล็อกอิน</strong><span>แนะนำให้เปิดใช้เฉพาะเครื่องนี้หรือเครือข่ายภายในที่เชื่อถือได้</span></div>
-        <div class="form-grid two">
-          <label>IP / Host ของฐานข้อมูล<input name="host" required placeholder="127.0.0.1"></label>
-          <label>พอร์ต MySQL<input name="port" type="number" min="1" max="65535" required></label>
-          <label>ชื่อฐานข้อมูล<input name="database" required></label>
-          <label>รหัสสถานบริการ<input name="pcuCode" required></label>
-          <label>ชื่อผู้ใช้ฐานข้อมูล<input name="user" required autocomplete="username"></label>
-          <label>รหัสผ่านฐานข้อมูล<input name="password" type="password" autocomplete="current-password"></label>
-        </div>
-        <hr>
-        <h2>ฐาน Mapping ใน Laragon</h2>
-        <div class="notice"><strong>แยกจาก JHCIS โดยเด็ดขาด</strong><span>ระบบจะสร้างฐานและตาราง Mapping ใน MySQL ของ Laragon เท่านั้น และจะไม่เพิ่มตารางใน jhcisdb</span></div>
-        <div class="form-grid two">
-          <label>IP / Host ของ Laragon MySQL<input name="mappingHost" required placeholder="127.0.0.1"></label>
-          <label>พอร์ต Laragon MySQL<input name="mappingPort" type="number" min="1" max="65535" required></label>
-          <label>ชื่อฐาน Mapping<input name="mappingDatabase" required><small>ค่าเริ่มต้น jhcis_drug_web</small></label>
-          <label>ชื่อผู้ใช้ Laragon MySQL<input name="mappingUser" required autocomplete="username"></label>
-          <label>รหัสผ่าน Laragon MySQL<input name="mappingPassword" type="password" autocomplete="current-password"></label>
-        </div>
-        <hr>
-        <h2>การเปิดเว็บ</h2>
-        <div class="form-grid two">
-          <label>IP ที่เว็บรับฟัง<input name="webHost" required><small>127.0.0.1 เฉพาะเครื่องนี้, 0.0.0.0 สำหรับ LAN</small></label>
-          <label>พอร์ตเว็บ<input name="webPort" type="number" min="1" max="65535" required></label>
-        </div>
+      <form id="settingsForm">
+        <section class="settings-section" aria-labelledby="settingsJhcisTitle">
+          <div class="settings-intro">
+            <h2 id="settingsJhcisTitle">ฐานข้อมูล JHCIS</h2>
+            <div class="notice"><strong>ไม่มีระบบล็อกอิน</strong><span>แนะนำให้เปิดใช้เฉพาะเครื่องนี้หรือเครือข่ายภายในที่เชื่อถือได้</span></div>
+          </div>
+          <div class="form-grid two">
+            <label>IP / Host ของฐานข้อมูล<input name="host" required placeholder="127.0.0.1"></label>
+            <label>พอร์ต MySQL<input name="port" type="number" min="1" max="65535" required></label>
+            <label>ชื่อฐานข้อมูล<input name="database" required></label>
+            <label>รหัสสถานบริการ<input name="pcuCode" required></label>
+            <label>ชื่อผู้ใช้ฐานข้อมูล<input name="user" required autocomplete="username"></label>
+            <label>รหัสผ่านฐานข้อมูล<input name="password" type="password" autocomplete="current-password"></label>
+          </div>
+        </section>
+        <section class="settings-section" aria-labelledby="settingsMappingTitle">
+          <div class="settings-intro">
+            <h2 id="settingsMappingTitle">ฐาน Mapping ใน Laragon</h2>
+            <div class="notice"><strong>แยกจาก JHCIS โดยเด็ดขาด</strong><span>ระบบจะสร้างฐานและตาราง Mapping ใน MySQL ของ Laragon เท่านั้น และจะไม่เพิ่มตารางใน jhcisdb</span></div>
+          </div>
+          <div class="form-grid two">
+            <label>IP / Host ของ Laragon MySQL<input name="mappingHost" required placeholder="127.0.0.1"></label>
+            <label>พอร์ต Laragon MySQL<input name="mappingPort" type="number" min="1" max="65535" required></label>
+            <label>ชื่อฐาน Mapping<input name="mappingDatabase" required><small>ค่าเริ่มต้น jhcis_drug_web</small></label>
+            <label>ชื่อผู้ใช้ Laragon MySQL<input name="mappingUser" required autocomplete="username"></label>
+            <label>รหัสผ่าน Laragon MySQL<input name="mappingPassword" type="password" autocomplete="current-password"></label>
+          </div>
+        </section>
+        <section class="settings-section" aria-labelledby="settingsWebTitle">
+          <div class="settings-intro"><h2 id="settingsWebTitle">การเปิดเว็บ</h2></div>
+          <div class="form-grid two">
+            <label>IP ที่เว็บรับฟัง<input name="webHost" required><small>127.0.0.1 เฉพาะเครื่องนี้, 0.0.0.0 สำหรับ LAN</small></label>
+            <label>พอร์ตเว็บ<input name="webPort" type="number" min="1" max="65535" required></label>
+          </div>
+        </section>
         <div class="actions"><button id="testSettings" class="secondary" type="button">ทดสอบการเชื่อมต่อ</button><button class="primary" type="submit">บันทึกการตั้งค่า</button></div>
       </form>
     </section>
