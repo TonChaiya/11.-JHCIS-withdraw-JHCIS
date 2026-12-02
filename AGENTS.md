@@ -11,3 +11,10 @@ These rules apply to the entire `C:\laragon\www\11.-JHCIS-withdraw-JHCIS` projec
 7. A code change is not complete until its affected documentation, source-file version registry, documentation version index, and change-log entry are complete.
 8. Never place database passwords, real credentials, patient data, or other secrets in documentation, source code, tests, or change-log entries.
 9. Verify JHCIS table and column behavior against the actual target schema before changing SQL that reads, writes, or deletes data.
+
+## Permanent owner-confirmed JHCIS rules
+
+- The outer warehouse can receive drugs directly. Its receiving, issuing, and document-numbering workflows are independent of main-warehouse withdrawals. A receipt without a main-warehouse issue header can be legitimate; overlapping numbers across workflows are not inherently errors.
+- Preserve `outno`, `runno`, `receiveno`, existing scopes, `MAX + 1` allocation, and existing locks. The owner explicitly rejected skipping numbers already used as receipt references. Do not implement or recommend that allocator as an open option.
+- The #28 finding is ambiguous receipt matching, not incorrect numbering. Receipt-matching changes are deferred and require separate explicit approval. Do not renumber, relink, delete, or otherwise repair historical records on the basis of an equal reference or a missing issue header.
+- Before investigating or changing a JHCIS workflow, reuse the verified findings in `PROJECT_DOCUMENTATION/04-JHCIS-DATABASE.md`, the workflow notes, and the existing test evidence. Distinguish owner-confirmed business rules from observed DB semantics and hypotheses. Repeat verification only for a new question or changed conditions and with authorization; never access `192.168.1.199`.
