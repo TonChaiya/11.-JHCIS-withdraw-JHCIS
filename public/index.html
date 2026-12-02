@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/units.css">
   <link rel="stylesheet" href="/invc.css">
-  <link rel="stylesheet" href="/outer-store.css">
+  <link rel="stylesheet" href="/outer-store.css?v=1.9.2">
   <link rel="stylesheet" href="/negative-stock.css">
   <link rel="stylesheet" href="/outer-balance-report.css">
   <link rel="stylesheet" href="/issue-anomalies.css">
@@ -161,50 +161,65 @@
 
     <section id="outerStorePage" class="page hidden">
       <div class="page-head outer-page-head">
-        <div><p class="eyebrow">คลังย่อย JHCIS</p><h1>จำหน่ายสำหรับงานสาธารณะ</h1><p>อ่านยอดรับ–จ่ายจาก JHCIS และบันทึกรายการออกเฉพาะตาราง <code>drugstoretoloan</code></p></div>
-        <div class="outer-scope"><strong>เฉพาะวัสดุเปิดใช้งาน</strong><span>cdrug.drugtype=11 · drugflag=1</span></div>
+        <div class="outer-heading">
+          <span class="outer-heading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v11H4zM3 4h18v5H3zM10 13h4"/></svg></span>
+          <div><p class="eyebrow">คลังย่อย JHCIS</p><h1>จำหน่ายสำหรับงานสาธารณะ</h1><p>ตรวจยอดรับ–จ่ายตามช่วงวันที่ แล้วเลือกรายการเพื่อจัดทำใบจำหน่าย</p></div>
+        </div>
+        <div class="outer-scope"><strong>เฉพาะรายการเปิดใช้งาน</strong><span>เลือกประเภทยาทีละประเภท</span></div>
       </div>
 
-      <form id="outerReportForm" class="card outer-filter-card">
+      <form id="outerReportForm" class="outer-filter-card" aria-label="ตัวกรองรายงานคลังย่อย">
         <div class="outer-month-picker">
           <label>เลือกเดือน<select id="outerMonth"><option value="1">มกราคม</option><option value="2">กุมภาพันธ์</option><option value="3">มีนาคม</option><option value="4">เมษายน</option><option value="5">พฤษภาคม</option><option value="6">มิถุนายน</option><option value="7">กรกฎาคม</option><option value="8">สิงหาคม</option><option value="9">กันยายน</option><option value="10">ตุลาคม</option><option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option></select></label>
           <label>ปี พ.ศ.<input id="outerBuddhistYear" type="number" min="2400" max="2700" step="1" required></label>
           <button id="applyOuterMonth" class="secondary" type="button">ใช้เดือนนี้</button>
         </div>
+        <label class="outer-category-field">ประเภทยา<select id="outerDrugType" required>
+          <option value="">— เลือกประเภทยา —</option>
+          <option value="01">01 ยาแผนปัจจุบัน</option>
+          <option value="03">03 วัสดุการแพทย์</option>
+          <option value="04">04 ยาคุมกำเนิด</option>
+          <option value="10">10 ยาสมุนไพร</option>
+          <option value="11">11 เวชภัณฑ์มิใช่ยา</option>
+        </select></label>
         <label>วันที่เริ่มต้น<input id="outerStartDate" type="date" required></label>
         <label>วันที่สิ้นสุด<input id="outerEndDate" type="date" required></label>
         <label class="outer-search">ค้นหารหัสหรือชื่อรายการ<input id="outerSearch" type="search" placeholder="เช่น SUP0070 หรือชื่อวัสดุ"></label>
-        <button id="loadOuterReport" class="primary" type="submit">ดึงยอดคลังย่อย</button>
+        <button id="loadOuterReport" class="primary" type="submit" disabled>ดึงยอดคลังย่อย</button>
       </form>
 
-      <div id="outerSummary" class="outer-summary-grid">
-        <div class="card"><span>รายการทั้งหมด</span><strong id="outerTotal">—</strong></div>
-        <div class="card positive"><span>พร้อมจำหน่าย</span><strong id="outerPositive">—</strong></div>
-        <div class="card zero"><span>ยอดเป็นศูนย์</span><strong id="outerZero">—</strong></div>
-        <div class="card negative"><span>ต้องตรวจสอบ</span><strong id="outerNegative">—</strong></div>
-      </div>
+      <dl id="outerSummary" class="outer-summary-grid" aria-label="สรุปยอดคลังย่อย">
+        <div><dt>รายการทั้งหมด</dt><dd id="outerTotal">—</dd></div>
+        <div class="positive"><dt>พร้อมจำหน่าย</dt><dd id="outerPositive">—</dd></div>
+        <div class="zero"><dt>ยอดเป็นศูนย์</dt><dd id="outerZero">—</dd></div>
+        <div class="negative"><dt>ต้องตรวจสอบ</dt><dd id="outerNegative">—</dd></div>
+      </dl>
 
       <div class="outer-layout">
-        <section class="card outer-report-card">
-          <div class="outer-tabs" role="tablist" aria-label="สถานะยอดคลังย่อย">
-            <button class="active" type="button" data-outer-tab="positive">พร้อมจำหน่าย</button>
-            <button type="button" data-outer-tab="zero">ยอดศูนย์</button>
-            <button type="button" data-outer-tab="negative">รายการติดลบ</button>
+        <section class="outer-report-card" aria-label="รายการคลังย่อย">
+          <div class="outer-tabs" role="group" aria-label="สถานะยอดคลังย่อย">
+            <button class="active" type="button" data-outer-tab="positive" aria-pressed="true">พร้อมจำหน่าย</button>
+            <button type="button" data-outer-tab="zero" aria-pressed="false">ยอดศูนย์</button>
+            <button type="button" data-outer-tab="negative" aria-pressed="false">รายการติดลบ</button>
           </div>
-          <div id="outerReportNotice" class="outer-report-notice">เลือกช่วงวันที่แล้วกดดึงยอดคลังย่อย</div>
-          <div class="outer-table-wrap"><table class="outer-table"><thead><tr><th>รายการ</th><th>ยอดยกมา</th><th>รับเข้า</th><th>จ่าย Visit</th><th>จำหน่าย</th><th>คงเหลือ</th><th>จำนวนจำหน่าย</th></tr></thead><tbody id="outerReportBody"></tbody></table></div>
+          <div id="outerReportNotice" class="outer-report-notice" role="status">เลือกประเภทยาและช่วงวันที่ แล้วกดดึงยอดคลังย่อย</div>
+          <div class="outer-table-wrap" tabindex="0" role="region" aria-label="ตารางยอดคลังย่อย"><table class="outer-table"><thead><tr><th scope="col">รายการ</th><th scope="col" class="number">ยอดยกมา</th><th scope="col" class="number">รับเข้า</th><th scope="col" class="number">จ่าย Visit</th><th scope="col" class="number">จำหน่าย</th><th scope="col" class="number">คงเหลือ</th><th scope="col">จำนวนจำหน่าย</th></tr></thead><tbody id="outerReportBody"></tbody></table></div>
         </section>
 
-        <form id="outerDisposalForm" class="card outer-cart">
-          <div><p class="eyebrow">รายการที่เลือก</p><h2>ใบจำหน่าย <span id="outerCartCount" class="badge">0</span></h2></div>
-          <div id="outerCartEmpty" class="empty compact">ยังไม่ได้เลือกรายการ</div>
-          <div id="outerCartList" class="outer-cart-list"></div>
+        <form id="outerDisposalForm" class="outer-cart" aria-labelledby="outerCartTitle">
+          <div class="outer-cart-heading"><p class="eyebrow">รายการที่เลือก</p><h2 id="outerCartTitle">ใบจำหน่าย <span id="outerCartCount" class="badge">0</span></h2><small id="outerCartCategory"></small></div>
+          <div class="outer-cart-items">
+            <div id="outerCartEmpty" class="empty compact">ยังไม่ได้เลือกรายการ</div>
+            <div id="outerCartList" class="outer-cart-list"></div>
+          </div>
+          <div class="outer-cart-fields">
           <label>วันที่จำหน่าย<input id="outerDisposalDate" type="date" required></label>
           <label>เลขที่เอกสารจริง<input id="outerRealNo" maxlength="20" placeholder="เว้นว่างเพื่อใช้เลขระบบ"></label>
           <label>วัตถุประสงค์ / หมายเหตุ<textarea id="outerRemark" rows="3" maxlength="100" required placeholder="เช่น สนับสนุนงานสาธารณะ"></textarea></label>
-          <div class="outer-cart-total"><span>รวมจำนวน</span><strong id="outerCartTotal">0</strong></div>
+          </div>
+          <div class="outer-cart-footer"><div class="outer-cart-total"><span>รวมจำนวน</span><strong id="outerCartTotal">0</strong></div>
           <button id="previewOuterDisposal" class="primary" type="submit" disabled>ตรวจสอบก่อนบันทึก</button>
-          <small class="outer-write-note">การบันทึกหน้านี้เขียนเฉพาะ drugstoretoloan เท่านั้น</small>
+          <small class="outer-write-note">การบันทึกหน้านี้เขียนเฉพาะ drugstoretoloan เท่านั้น</small></div>
         </form>
       </div>
     </section>
@@ -396,7 +411,7 @@
   </dialog>
   <script src="/app.js" defer></script>
   <script src="/invc.js" defer></script>
-  <script src="/outer-store.js" defer></script>
+  <script src="/outer-store.js?v=1.9.2" defer></script>
   <script src="/negative-stock.js" defer></script>
   <script src="/outer-balance-report.js" defer></script>
   <script src="/issue-anomalies.js" defer></script>

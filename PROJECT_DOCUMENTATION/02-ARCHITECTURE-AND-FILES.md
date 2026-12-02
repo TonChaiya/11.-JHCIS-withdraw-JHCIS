@@ -1,7 +1,7 @@
 # สถาปัตยกรรมและโครงสร้างไฟล์
 
-เอกสารเวอร์ชัน: **1.6.3**
-อัปเดตล่าสุด: **30 พฤศจิกายน 2026**
+เอกสารเวอร์ชัน: **1.6.7**
+อัปเดตล่าสุด: **2 ธันวาคม 2026**
 
 ## สถาปัตยกรรม
 
@@ -62,9 +62,9 @@ C:\laragon\www\11.-JHCIS-withdraw-JHCIS\
 |---|---|
 | `server.js` | สร้าง Express app, static files, API routes และ error response |
 | `lib/config.js` | ค่าเริ่มต้น validation การตั้งค่า บันทึกแบบ temp-rename และปิดบังรหัสผ่าน |
-| `lib/jhcis.js` | เชื่อม MySQL, คำนวณ stock, ตรวจล็อต, สร้าง/อ่าน/ลบใบเบิก และ audit |
+| `lib/jhcis.js` | เชื่อม MySQL, คำนวณ stock, ตรวจล็อต, สร้าง/อ่าน/ลบใบเบิก และตรวจผลต่อยอดคลังย่อยแบบแยก PCU |
 | `lib/invc.js` | อ่าน/รวม Excel, จับคู่รหัส, ตรวจขนาดบรรจุ, จัดสรร FEFO และดูแล Mapping ใน Laragon |
-| `lib/outer-store.js` | คำนวณยอดคลังย่อยตามช่วงวันที่ ตรวจเส้นทางรับ–จ่ายถึง Visit และบันทึกเฉพาะ `drugstoretoloan` |
+| `lib/outer-store.js` | คำนวณยอดคลังย่อยตามช่วงวันที่และหนึ่งประเภทยา ตรวจยอดก่อนบันทึกเฉพาะ `drugstoretoloan` |
 | `lib/negative-stock.js` | คำนวณยอดยกมา/รับ/จ่าย/คงเหลือรายเดือนและบัญชีติดลบแบบ read-only ตาม `rdrugstore_all` |
 | `lib/outer-balance-report.js` | รายงานคงเหลือคลังนอกทุกสถานะตามตัวกรอง และรายละเอียดรับ–จ่ายแบบ read-only |
 | `lib/issue-anomalies.js` | อ่าน movement คลังใหญ่ จับใบย้อนหลังที่เกินยอดปลอดภัย และสร้างไทม์ไลน์ล็อตแบบ read-only |
@@ -73,8 +73,8 @@ C:\laragon\www\11.-JHCIS-withdraw-JHCIS\
 | `public/app.js` | state ฝั่ง browser, fetch API, draft, render และ event handlers |
 | `public/invc.js` | หน้า import, แก้ QTY_DISP, ลบรายการ และส่งรายการพร้อมเบิกเข้าสู่ร่าง |
 | `public/invc.css` | รูปแบบหน้า import และสถานะพร้อม/ติดเงื่อนไข |
-| `public/outer-store.js` | state, ตัวกรองช่วงวันที่, หมวดสถานะ, ตะกร้าจำหน่าย และ Popup ตรวจยอดติดลบ |
-| `public/outer-store.css` | layout และ responsive styles ของหน้าจำหน่ายคลังย่อย |
+| `public/outer-store.js` | ตัวกรองช่วงและประเภท ตะกร้า และป้องกันผลตอบกลับเก่าหลังเปลี่ยนประเภท |
+| `public/outer-store.css` | ตัวกรองและสรุปแบบแถวเดียว พื้นที่รายงาน/ตะกร้าร่วมกัน และซ้อนตะกร้าเมื่อ viewport ไม่เกิน 1450px; สโคป CSS ใหม่เฉพาะหน้าและ dialog สองตัวของหน้านี้ |
 | `public/negative-stock.js` | เลือกเดือน/ปี พ.ศ. โหลด ค้นหา และแสดงรายงาน/รายละเอียดวันที่เริ่มติดลบ |
 | `public/negative-stock.css` | layout ตาราง สถานะติดลบ และ dialog บัญชีเคลื่อนไหว |
 | `public/outer-balance-report.js` | รอเดือน/ปี/ประเภทครบ เปิดปุ่มค้นหาเมื่อพร้อม จัดการ multi-select การเรียง ตาราง และ Popup รายละเอียด |
@@ -85,7 +85,9 @@ C:\laragon\www\11.-JHCIS-withdraw-JHCIS\
 | `public/units.css` | รูปแบบข้อมูลหน่วยและล็อต |
 | `test/validation.test.js` | ทดสอบ request validation และหมวดรหัสยา |
 | `test/invc.test.js` | ทดสอบอ่านไฟล์เก่า การรวมรหัส ขนาดบรรจุ และ FEFO |
-| `test/outer-store.test.js` | ทดสอบสูตรยอด validation และยืนยันว่าโมดูลใหม่เขียนได้เฉพาะ `drugstoretoloan` |
+| `test/outer-store.test.js` | ทดสอบยอดตั้งต้น รายงาน ไทม์ไลน์ และสัญญา INSERT แบบจำลอง |
+| `test/outer-store-ui.test.js` | ทดสอบ UI แบบจำลอง: การสลับประเภท ตะกร้า ผลตอบกลับเก่า หมวดว่าง และการดึงยอดใหม่ |
+| `test/issue-deletion.test.js` | ทดสอบผลกระทบก่อนลบ การอ่านภายใต้ lock และคำเตือนแบบไม่บล็อกการลบ |
 | `test/negative-stock.test.js` | ทดสอบรอบติดลบ ตัวกรองชนิดยา วันที่ และยืนยันว่าโมดูลไม่มีคำสั่งเขียนฐานข้อมูล |
 | `test/outer-balance-report.test.js` | ทดสอบสูตรคงเหลือ ตัวกรอง ขอบเขต read-only และป้องกันการโหลดรายงานอัตโนมัติ |
 | `test/issue-anomalies.test.js` | ทดสอบสูตรยอดปลอดภัย Physical lot และยืนยันว่าโมดูลไม่มีคำสั่งเขียนฐานข้อมูล |

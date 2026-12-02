@@ -1,19 +1,21 @@
 # โครงสร้างฐานข้อมูล JHCIS ที่เกี่ยวข้อง
 
-เอกสารเวอร์ชัน: **1.6.0**  
-อัปเดตล่าสุด: **30 พฤศจิกายน 2026**
+เอกสารเวอร์ชัน: **1.6.2**
+อัปเดตล่าสุด: **2 ธันวาคม 2026**
 
 > ข้อบังคับ: ระบบไม่สร้างตารางใหม่ใน `jhcisdb` ตาราง `web_drug_code_map` อยู่ในฐาน MySQL ของ Laragon (`jhcis_drug_web` โดยค่าเริ่มต้น) เท่านั้น
 
 ## ตาราง `drugstoretoloan`
 
-หน้าจำหน่ายคลังย่อยอ่านยอดประกอบจาก `cdrug`, `office`, `drugstorereceive`, `drugstorereceivedetail`, `visit`, `visitdrug`, `visitepi`, `visitfp`, `person` และ `drugstoretoloan` แต่เขียนเฉพาะ `drugstoretoloan` เท่านั้น
+หน้าจำหน่ายคลังย่อยอ่านยอดประกอบจาก `cdrug`, `cdrugremain`, `office`, `drugstorereceive`, `drugstorereceivedetail`, `visit`, `visitdrug`, `visitepi`, `visitfp`, `person` และ `drugstoretoloan` แต่เขียนเฉพาะ `drugstoretoloan` เท่านั้น
 
-- เป้าหมาย: `cdrug.drugtype='11' AND cdrug.drugflag='1'`
+ยอดตั้งต้น ณ `office.daydrugstore` มาจาก `cdrugremain.remain` (signed BIGINT nullable, MyISAM, PK BTREE `(pcucode, drugcode)`) ไม่อ่านข้ามหน่วยบริการ ต่างจาก Jasper ที่ใช้ INNER JOIN: หน้าจำหน่ายใช้ LEFT JOIN เพื่อคงรายการที่ไม่มีแถวไว้ตรวจสอบ แต่ไม่อนุญาตให้จำหน่าย การตรวจซ้ำก่อนลบเพิ่ม `cdrugremain READ` ในชุดล็อกเดิม
+
+- เป้าหมาย: `cdrug.drugtype=? AND cdrug.drugflag='1'` โดย bind หนึ่งประเภทจาก 01, 03, 04, 10, 11
 - `loantype='1'` และ `'3'` เป็นยอดออก; `'2'` เป็นยอดรับคืน
 - ใบจำหน่ายใหม่ใช้ `loantype='3'` และหนึ่ง `loanno` ร่วมกันหลาย `drugcode`
 - ตารางเป็น MyISAM และไม่มี Lot/วันหมดอายุ จึงตัดยอดระดับรหัสยา ไม่แตะ detail ของคลังใหญ่หรือใบรับคลังย่อย
-- โมดูลใช้ named lock และ table lock ขณะหาเลขถัดไป/INSERT เพื่อลดโอกาสเลขเอกสารชนกัน
+- named lock ระดับ PCU ครอบคลุมการตรวจและบันทึก ส่วน `LOCK TABLES drugstoretoloan WRITE` เริ่มหลังตรวจยอด เพื่อคุ้มครองการหาเลขถัดไปและ INSERT; ขอบเขต ลำดับ และช่วงล็อกไม่เปลี่ยน
 
 ## รายงานยาติดลบแบบอ่านอย่างเดียว
 
