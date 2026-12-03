@@ -284,6 +284,24 @@ async function openIssueDetails(outNo, runNo) {
   }
 }
 
+function renderIssueDeletePreview(result, viewed) {
+  const format = (value) => value.toLocaleString('th-TH', { maximumFractionDigits: 6 });
+  const outNo = escapeHtml(viewed.header.outno);
+  const hasReceipt = result.receiveItemCount > 0;
+  const receiptLabel = result.receiveNo == null ? 'ใบรับคลังย่อยที่จับคู่ได้' : `ใบรับคลังย่อย #${escapeHtml(result.receiveNo)}`;
+  const documents = result.willDeleteHeader
+    ? `จะลบใบเบิก #${outNo} ทั้งใบ (${format(result.itemCount)} รายการ)${hasReceipt ? ` และลบ${receiptLabel} ทั้งใบ (${format(result.receiveItemCount)} รายการ)` : ''}`
+    : `จะลบ ${format(result.itemCount)} รายการจากใบเบิก #${outNo}${hasReceipt ? ` และลบรายการรับที่ตรงกัน ${format(result.receiveItemCount)} รายการจาก${receiptLabel}` : ''}`;
+  const drugNames = new Map(viewed.rows.map((row) => [row.drugcode, row.drugname]));
+  const impact = hasReceipt ? `<ul>${result.outerImpact.map((row) => {
+    const name = drugNames.get(row.drugCode);
+    const drug = escapeHtml(name && name !== row.drugCode ? `${row.drugCode} ${name}` : row.drugCode);
+    return `<li><strong>${drug}:</strong> คลังใหญ่ได้คืน ${format(row.removeAmount)} หน่วยย่อย · คลังย่อยคงเหลือจาก ${format(row.outerRemain)} เหลือ ${format(row.outerRemain - row.removeAmount)} หน่วยย่อย</li>`;
+  }).join('')}</ul>` : '<p>ยอดจะคืนเข้าคลังใหญ่อัตโนมัติ ไม่เปลี่ยนยอดคลังย่อย</p>';
+  const shortage = result.shortages.length ? '<div class="delete-warning"><strong>คำเตือน:</strong> การลบอาจทำให้ยอดคลังย่อยติดลบชั่วคราว แต่ระบบอนุญาตให้ลบได้ ยอดจะปรับเมื่อบันทึกใบเบิกใหม่</div>' : '';
+  return `<p>${documents}</p>${impact}${shortage}`;
+}
+
 async function prepareIssueDelete(mode, item = null) {
   const viewed = state.viewedIssue;
   if (!viewed) return;
@@ -300,9 +318,7 @@ async function prepareIssueDelete(mode, item = null) {
     if (item) { query.set('drugCode', item.drugCode); query.set('dateExpire', item.dateExpire); }
     const { result } = await api(`/api/issues/${viewed.header.outno}/delete-check?${query}`);
     state.pendingDelete.check = result;
-    const impact = result.outerImpact.length ? `<ul>${result.outerImpact.map((row) => `<li>${escapeHtml(row.drugCode)}: ลบยอดรับคลังย่อย ${row.removeAmount.toLocaleString('th-TH')} จากคงเหลือ ${row.outerRemain.toLocaleString('th-TH')}</li>`).join('')}</ul>` : '<p>ใบนี้ไม่มีรายการรับเข้าคลังย่อยที่ต้องลบ</p>';
-    const shortage = result.shortages.length ? `<div class="delete-warning"><strong>คำเตือน:</strong> การลบอาจทำให้ยอดคลังย่อยติดลบชั่วคราว แต่ระบบอนุญาตให้ลบได้ ยอดจะปรับเมื่อบันทึกใบเบิกใหม่</div>` : '<div class="delete-warning"><strong>ผลจากการลบ</strong> ยอดจะกลับเข้าคลังใหญ่อัตโนมัติ และยอดรับที่สร้างในคลังย่อยจะถูกลบด้วย</div>';
-    $('#deleteIssueBody').innerHTML = `<p>จะลบ ${result.itemCount} รายการจากคลังใหญ่ และ ${result.receiveItemCount} รายการรับจากคลังย่อย</p>${impact}${shortage}`;
+    $('#deleteIssueBody').innerHTML = renderIssueDeletePreview(result, viewed);
     $('#confirmDeleteIssue').disabled = !result.canDelete;
   } catch (error) {
     $('#deleteIssueBody').innerHTML = `<div class="delete-blocked">${escapeHtml(error.message)}</div>`;

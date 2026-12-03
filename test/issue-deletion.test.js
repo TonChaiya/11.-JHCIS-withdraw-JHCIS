@@ -184,6 +184,7 @@ test('partial deletion leaves the verified headers and remaining lines until the
   const spec = (drugCode) => ({ mode: 'item', drugCode, dateExpire: f.expiry });
   const preview = await f.preview(26, spec('A'));
   assert.equal(preview.willDeleteHeader, false);
+  assert.equal(preview.receiveNo, 471);
   assert.equal(preview.receiveItemCount, 1);
   const first = await f.remove(26, spec('A'));
   assert.deepEqual([first.deletedItems, first.deletedOuterItems, first.deletedHeader], [1, 1, false]);
@@ -209,11 +210,43 @@ test('unresolved #3 and a duplicate introduced after preview block before writes
 test('types 1 and 2 delete only main-warehouse records despite equal receipt references', async () => {
   const f = deletionFixture();
   for (const outNo of [11, 12]) {
-    assert.equal((await f.preview(outNo)).receiveItemCount, 0);
+    const preview = await f.preview(outNo);
+    assert.equal(preview.receiveItemCount, 0);
+    assert.equal(preview.receiveNo, null);
     const result = await f.remove(outNo);
     assert.equal(result.deletedOuterItems, 0);
     assert.ok(f.stockRestored(outNo));
   }
   assert.ok(!f.calls.some(r => /^(?:SELECT|DELETE).*\bdrugstorereceive(?:detail)?\b/.test(r.q)));
   assert.ok(f.receiptIds().includes(111) && f.receiptIds().includes(112));
+});
+
+const frontend = fs.readFileSync(path.join(__dirname, '../public/app.js'), 'utf8');
+const renderPreview = vm.runInNewContext(
+  frontend.slice(frontend.indexOf('function renderIssueDeletePreview'), frontend.indexOf('async function prepareIssueDelete'))
+    + '\nrenderIssueDeletePreview',
+  { escapeHtml: (value) => String(value).replaceAll('<', '&lt;').replaceAll('>', '&gt;') },
+);
+const viewed = { header: { outno: 28, receiveno: 226 }, rows: [{ drugcode: 'P216', drugname: 'เจลว่านหางจระเข้' }] };
+const preview = {
+  itemCount: 1, receiveItemCount: 1, receiveNo: 473, willDeleteHeader: false,
+  outerImpact: [{ drugCode: 'P216', outerRemain: 12, removeAmount: 3 }], shortages: [],
+};
+
+test('deletion preview separates document lines from returned stock and uses the receipt verified by the preview', () => {
+  const html = renderPreview(preview, viewed);
+  assert.match(html, /ลบ 1 รายการจากใบเบิก #28 และลบรายการรับที่ตรงกัน 1 รายการจากใบรับคลังย่อย #473/);
+  assert.match(html, /P216 เจลว่านหางจระเข้.*คลังใหญ่ได้คืน 3 หน่วยย่อย · คลังย่อยคงเหลือจาก 12 เหลือ 9 หน่วยย่อย/);
+  assert.doesNotMatch(html, /226|คำเตือน/);
+});
+
+test('deletion preview distinguishes whole documents, no receipt, and shortage warnings', () => {
+  const deficit = { ...preview.outerImpact[0], outerRemain: 2 };
+  const html = renderPreview({ ...preview, willDeleteHeader: true, outerImpact: [deficit], shortages: [deficit] }, viewed);
+  assert.match(html, /ลบใบเบิก #28 ทั้งใบ.*และลบใบรับคลังย่อย #473 ทั้งใบ/);
+  assert.match(html, /คงเหลือจาก 2 เหลือ -1 หน่วยย่อย/);
+  assert.match(html, /คำเตือน:.*ติดลบ/);
+  const noReceipt = renderPreview({ ...preview, receiveItemCount: 0, receiveNo: null, outerImpact: [] }, viewed);
+  assert.match(noReceipt, /ยอดจะคืนเข้าคลังใหญ่อัตโนมัติ ไม่เปลี่ยนยอดคลังย่อย/);
+  assert.doesNotMatch(noReceipt, /ใบรับคลังย่อย/);
 });
