@@ -1,5 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
 const XLSX = require('xlsx');
 const { aggregateDispRows, allocateImportItem, normalizeCodeMapRows, readWorkbookRows } = require('../lib/invc');
 
@@ -91,4 +94,37 @@ test('blocks stock that requires two lots with the same expiry date', () => {
     lot({ lotno: 'B', availableRemain: 3 }),
   ], '2026-08-07');
   assert.equal(result.status, 'SAME_EXPIRY_LOT_CONFLICT');
+});
+
+test('allocates expired lots first, then nearest expiry, and flags only lots expired before the issue date', () => {
+  const lots = [
+    lot({ lotno: 'later', dateexpire: '2027-01-01', availableRemain: 5 }),
+    lot({ lotno: 'expires-today', dateexpire: '2026-08-07', availableRemain: 1 }),
+    lot({ lotno: 'expired-newer', dateexpire: '2026-08-01', availableRemain: 1 }),
+    lot({ lotno: 'near', dateexpire: '2026-08-08', availableRemain: 1 }),
+    lot({ lotno: 'expired-oldest', dateexpire: '2026-07-01', availableRemain: 1 }),
+    lot({ lotno: 'already-used', dateexpire: '2025-01-01', isBlocked: true }),
+    lot({ lotno: 'unknown-expiry', dateexpire: '0000-00-00' }),
+    lot({ lotno: 'zero-stock', dateexpire: '2025-01-02', availableRemain: 0 }),
+  ];
+  const item = allocateImportItem({ ...baseItem, qtySmall: 5000 }, lots, '2026-08-07');
+  assert.equal(item.status, 'READY');
+  assert.deepEqual(item.allocations.map((r) => [r.lotno, r.isExpired]), [
+    ['expired-oldest', true], ['expired-newer', true], ['expires-today', false], ['near', false], ['later', false],
+  ]);
+});
+
+test('editing Excel preview quantities keeps expired-first allocation and red per-lot labels', () => {
+  const item = allocateImportItem(baseItem, [
+    lot({ lotno: 'near', dateexpire: '2026-08-08', availableRemain: 1 }),
+    lot({ lotno: 'expired', dateexpire: '2026-07-01', availableRemain: 1 }),
+  ], '2026-08-07');
+  assert.equal(item.allocations[0].lotno, 'expired');
+  const source = fs.readFileSync(path.join(__dirname, '../public/invc.js'), 'utf8');
+  const helpers = source.slice(source.indexOf('function calculateInvcItem('), source.indexOf('function renderInvcPreview('));
+  const ui = vm.runInNewContext(helpers + '\n({calculateInvcItem, renderInvcAllocation})', { escapeHtml: String });
+  const recalculated = ui.calculateInvcItem({ ...item, qtySmall: 2000 });
+  assert.deepEqual(Array.from(recalculated.allocations, (r) => r.lotno), ['expired', 'near']);
+  assert.match(ui.renderInvcAllocation(recalculated.allocations[0]), /class="import-status blocked">หมดอายุ<\/span>/);
+  assert.doesNotMatch(ui.renderInvcAllocation(recalculated.allocations[1]), /หมดอายุ/);
 });

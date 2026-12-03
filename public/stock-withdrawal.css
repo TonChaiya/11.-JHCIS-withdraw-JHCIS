@@ -32,6 +32,7 @@ main:has(> #stockPage:not(.hidden)){padding-block:26px 16px}
 #stockPage .selected-list{max-height:none;overflow:visible}
 #stockPage .selected-item{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(105px,.45fr) auto;gap:12px;padding:8px 0;border-color:var(--stock-line)}
 #stockPage .selected-item>div{overflow-wrap:anywhere}
+#stockPage .draft-expired{display:inline-block;margin-inline-start:3px;padding:1px 5px;border-radius:6px;background:#ffe2e2;color:#9a2525;font-weight:800;white-space:nowrap}
 #stockPage .selected-item button{padding:6px 10px}
 #stockPage .issue-footer{grid-template-columns:minmax(125px,.45fr) minmax(0,1fr) auto;gap:14px;margin-top:0;padding-top:9px;border-top:1px solid var(--stock-line)}
 #stockPage .issue-footer .summary{border:0;padding:4px 0}

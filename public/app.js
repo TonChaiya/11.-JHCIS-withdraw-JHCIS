@@ -106,12 +106,29 @@ function renderStock() {
   }).join('');
 }
 
+function isDraftLotExpired(item, outDate) {
+  const expiry = String(item.dateexpire ?? '');
+  return /^\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/.test(expiry)
+    && !expiry.startsWith('0000-') && expiry < outDate;
+}
+
+function sortDraftItems(items, outDate) {
+  const collator = new Intl.Collator('th', { numeric: true, sensitivity: 'base' });
+  return [...items].sort((a, b) =>
+    Number(isDraftLotExpired(b, outDate)) - Number(isDraftLotExpired(a, outDate))
+    || collator.compare(a.drugname || a.drugcode || '', b.drugname || b.drugcode || '')
+    || collator.compare(a.drugcode || '', b.drugcode || '')
+    || String(a.dateexpire || '').localeCompare(String(b.dateexpire || ''))
+    || collator.compare(a.lotno || '', b.lotno || ''));
+}
+
 function renderCart() {
-  const items = [...state.cart.values()];
+  const outDate = $('#outDate').value || today;
+  const items = sortDraftItems(state.cart.values(), outDate);
   $('#cartCount').textContent = items.length;
   $('#cartEmpty').classList.toggle('hidden', items.length > 0);
   $('#cartList').innerHTML = items.map((item) => `<div class="selected-item">
-    <div><strong>${escapeHtml(item.drugname)}</strong><small>${escapeHtml(item.drugcode)} · Lot ${escapeHtml(item.lotno || '-')} · หมดอายุ ${escapeHtml(item.dateexpire)}</small></div>
+    <div><strong>${escapeHtml(item.drugname)}</strong><small>${escapeHtml(item.drugcode)} · Lot ${escapeHtml(item.lotno || '-')} · หมดอายุ ${escapeHtml(item.dateexpire)}${isDraftLotExpired(item, outDate) ? ' <span class="draft-expired">หมดอายุแล้ว</span>' : ''}</small></div>
     <strong class="selected-qty">${item.quantityPacks} ${escapeHtml(item.lotunitname || item.lotunit || 'หน่วยใหญ่')} → ${(item.quantityPacks * item.packamount).toLocaleString('th-TH')} ${escapeHtml(item.packunitname || item.packunit || 'หน่วยย่อย')}</strong>
     <label>หน่วยบรรจุ<input maxlength="30" value="${escapeHtml(item.packUnitInput)}" data-pack-unit="${escapeHtml(lotKey(item))}" required></label>
     <button type="button" data-remove="${escapeHtml(lotKey(item))}">ลบ</button>

@@ -57,6 +57,11 @@ function calculateInvcItem(item) {
   return { ...item, qtySmall: quantity, packsRequired, allocations, status: 'READY', message: `พร้อมเบิก ${packsRequired.toLocaleString('th-TH')} ${item.lotUnitName || 'หน่วยใหญ่'}` };
 }
 
+function renderInvcAllocation(lot) {
+  const expired = lot.isExpired === true ? ' <span class="import-status blocked">หมดอายุ</span>' : '';
+  return `Lot ${escapeHtml(lot.lotno || '-')} · ${escapeHtml(lot.dateexpire)}${expired} · ${Number(lot.quantityPacks).toLocaleString('th-TH')} ${escapeHtml(lot.lotunitname || lot.lotunit || 'หน่วยใหญ่')}`;
+}
+
 function renderInvcPreview() {
   const preview = state.invcPreview;
   if (!preview) return;
@@ -73,7 +78,7 @@ function renderInvcPreview() {
     const status = INVC_STATUS[item.status] || [item.status, 'blocked'];
     const mapping = item.mapping || {};
     const lots = item.allocations?.length
-      ? item.allocations.map((lot) => `Lot ${escapeHtml(lot.lotno || '-')} · ${escapeHtml(lot.dateexpire)} · ${Number(lot.quantityPacks).toLocaleString('th-TH')} ${escapeHtml(lot.lotunitname || lot.lotunit || 'หน่วยใหญ่')}`).join('<br>')
+      ? item.allocations.map(renderInvcAllocation).join('<br>')
       : escapeHtml(item.message || '-');
     const suggestion = item.status === 'NOT_DIVISIBLE' ? `<small>ค่าที่ลงตัวใกล้เคียง ${Number(item.suggestedLower).toLocaleString('th-TH')} หรือ ${Number(item.suggestedUpper).toLocaleString('th-TH')}</small>` : '';
     return `<tr class="import-status-${status[1]}">

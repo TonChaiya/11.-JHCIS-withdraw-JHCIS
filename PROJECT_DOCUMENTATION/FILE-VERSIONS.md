@@ -1,6 +1,6 @@
 # ทะเบียนเวอร์ชันไฟล์โครงการ
 
-เอกสารเวอร์ชัน: **1.10.6**
+เอกสารเวอร์ชัน: **1.10.8**
 อัปเดตล่าสุด: **3 ธันวาคม 2026**
 
 เลขด้านล่างเป็นเวอร์ชันติดตามภายในที่เริ่มนับจากสภาพระบบวันที่ 6 สิงหาคม 2026 Git history เริ่มที่ snapshot 1.8.2 commit `007a649` จึงยังใช้ Change Log ภายในอธิบายรุ่นก่อนหน้า
@@ -8,7 +8,7 @@
 ## เวอร์ชันรวม
 
 - Application version จาก `package.json`: **1.10.1**
-- Documentation version: **1.10.6** (baseline 1.0.0)
+- Documentation version: **1.10.8** (baseline 1.0.0)
 
 ### Runtime ที่ตรวจพบในเครื่องนี้
 
@@ -25,7 +25,7 @@
 | `server.js` | 1.7.0 | เพิ่ม GET API รายงานคงเหลือคลังนอกและรายละเอียดรายรหัส |
 | `lib/config.js` | 1.1.0 | เพิ่มค่าการเชื่อมฐาน Mapping ของ Laragon |
 | `lib/jhcis.js` | 1.1.4 | เปิดใช้ตัวจับคู่ร่วมในโมดูลแก้ Lot โดยไม่เปลี่ยน resolver |
-| `lib/invc.js` | 1.1.1 | ละเว้น HOSP_CODE/HOST_CODE ของ HostXP ในทุกขั้นนำเข้า |
+| `lib/invc.js` | 1.1.2 | จัดล็อตหมดอายุก่อนในร่าง Excel และระบุ isExpired รายล็อต |
 | `lib/outer-store.js` | 1.1.1 | ส่งและตรวจประเภทจริงของรายการในรายงาน รายละเอียด และก่อนจำหน่าย |
 | `lib/negative-stock.js` | 1.1.0 | ใช้ `cdrugremain` และแยกยอดยกมา/รับ/จ่าย/คงเหลือรายเดือนตาม JHCIS |
 | `lib/issue-anomalies.js` | 1.0.0 | ตรวจใบย้อนหลังเกินยอดปลอดภัย ล็อตติดลบ และไทม์ไลน์แบบ read-only |
@@ -44,8 +44,8 @@
 |---|---:|---|
 | `public/index.html` | 1.10.0 | โหลด CSS รูปแบบร่วมหลัง CSS เฉพาะหน้า |
 | `public/issue-history.css` | 1.0.0 | พื้นผิวต่อเนื่อง ตารางหัวติด และ dialog แบบ scoped |
-| `public/app.js` | 1.2.1 | แสดงข้อความเมื่อ History ยืนยันคู่ไม่ได้ |
-| `public/invc.js` | 1.2.1 | ไม่ใช้ข้อมูล HostXP เติมผู้รับ/ปลายทางใบเบิก |
+| `public/app.js` | 1.2.2 | เรียงร่างล็อตหมดอายุก่อนแล้วตามชื่อยา |
+| `public/invc.js` | 1.2.2 | ป้ายแดงหมดอายุรายล็อตในพรีวิว Excel |
 | `public/invc.css` | 1.3.0 | พื้นผิวต่อเนื่อง หัวตารางติด และกล่อง preview/คู่ยาแบบ scoped |
 | `public/outer-store.js` | 1.2.2 | เพิ่มคลาสสถานะการแสดงผลและ aria-pressed ของแท็บ |
 | `public/outer-store.css` | 1.2.0 | รูปลักษณ์พื้นที่ทำงานใหม่และ reduced motion แบบมีสโคป |
@@ -59,11 +59,12 @@
 | `public/downloads/drugs_code_map_template.xlsx` | 1.0.1 | re-export พร้อมชุด template โดยเนื้อหาคู่ยาเดิมไม่เปลี่ยน |
 | `public/styles.css` | 1.0.0 | รูปแบบหน้าจอหลัก |
 | `public/units.css` | 1.0.0 | รูปแบบหน่วยและล็อต |
-| `public/stock-withdrawal.css` | 1.0.0 | พื้นผิวต่อเนื่องเฉพาะหน้าคลังยา ใบเบิก และกล่องยืนยัน |
+| `public/stock-withdrawal.css` | 1.0.1 | ป้ายแดงล็อตหมดอายุในร่างใบเบิก |
 | `public/settings.css` | 1.0.0 | พื้นผิวต่อเนื่องเฉพาะหน้าตั้งค่า |
 | `public/workspace.css` | 1.0.0 | รูปแบบร่วม เมนู และพื้นที่ต่อเนื่องของสองหน้าคลังนอก |
 | `test/validation.test.js` | 1.2.0 | ทดสอบรหัสเดียวสามล็อตต่างวันหมดอายุและบล็อกวันซ้ำ |
-| `test/invc.test.js` | 1.1.2 | ทดสอบว่า HostXP code ต่างกันยังรวมตาม WORKING_CODE |
+| `test/invc.test.js` | 1.1.3 | ตรวจลำดับล็อตหมดอายุ ขอบเขตวัน และป้ายหลังแก้จำนวน |
+| `test/draft-cart.test.js` | 1.0.0 | ลำดับแสดงร่าง ขอบเขตวัน ป้าย และการคงข้อมูลร่าง |
 | `test/outer-store.test.js` | 1.1.1 | ตรวจประเภทจริงใน response |
 | `test/outer-store-ui.test.js` | 1.0.1 | เพิ่มกรณีผลตอบกลับผิดหมวดและห้ามส่งเมื่อประเภทเปลี่ยนหลังเปิด dialog |
 | `test/issue-deletion.test.js` | 1.0.1 | ยืนยันคู่ก่อนลบ, ประเภท 1/2, partial delete และป้องกันคู่กำกวม |
