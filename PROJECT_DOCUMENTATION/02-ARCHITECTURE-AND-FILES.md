@@ -1,7 +1,7 @@
 # สถาปัตยกรรมและโครงสร้างไฟล์
 
-เอกสารเวอร์ชัน: **1.6.18**
-อัปเดตล่าสุด: **2 ธันวาคม 2026**
+เอกสารเวอร์ชัน: **1.6.21**
+อัปเดตล่าสุด: **3 ธันวาคม 2026**
 
 ## สถาปัตยกรรม
 
@@ -62,13 +62,13 @@ C:\laragon\www\11.-JHCIS-withdraw-JHCIS\
 |---|---|
 | `server.js` | สร้าง Express app, static files, API routes และ error response |
 | `lib/config.js` | ค่าเริ่มต้น validation การตั้งค่า บันทึกแบบ temp-rename และปิดบังรหัสผ่าน |
-| `lib/jhcis.js` | เชื่อม MySQL, คำนวณ stock, ตรวจล็อต, สร้าง/อ่าน/ลบใบเบิก และตรวจผลต่อยอดคลังย่อยแบบแยก PCU |
+| `lib/jhcis.js` | เชื่อม MySQL, คำนวณ stock, ตรวจล็อต, สร้าง/อ่าน/ลบใบเบิก, ตรวจผลต่อยอดคลังย่อยแบบแยก PCU และใช้ตัวจับคู่ใบรับร่วมกันใน History, พรีวิวลบ และตรวจซ้ำภายใต้ชุดล็อกเดิม |
 | `lib/invc.js` | อ่าน/รวม Excel, จับคู่รหัส, ตรวจขนาดบรรจุ, จัดสรร FEFO และดูแล Mapping ใน Laragon |
 | `lib/outer-store.js` | คำนวณยอดคลังย่อยตามช่วงวันที่และหนึ่งประเภทยา ตรวจยอดก่อนบันทึกเฉพาะ `drugstoretoloan` |
 | `lib/negative-stock.js` | คำนวณยอดยกมา/รับ/จ่าย/คงเหลือรายเดือนและบัญชีติดลบแบบ read-only ตาม `rdrugstore_all` |
 | `lib/outer-balance-report.js` | รายงานคงเหลือคลังนอกทุกสถานะตามตัวกรอง และรายละเอียดรับ–จ่ายแบบ read-only |
 | `lib/issue-anomalies.js` | อ่าน movement คลังใหญ่ จับใบย้อนหลังที่เกินยอดปลอดภัย และสร้างไทม์ไลน์ล็อตแบบ read-only |
-| `lib/lot-correction.js` | ตรวจ Lot ปลายทาง ทำ Preview ล็อกการแก้ บันทึก Audit และแก้ Lot ใน detail ที่เกี่ยวข้อง |
+| `lib/lot-correction.js` | ใช้ตัวจับคู่เอกสารร่วมใน Preview/ตรวจซ้ำภายใต้ named lock เดิม ก่อนบันทึก audit และแก้ Lot ใน detail ที่ยืนยันแล้ว |
 | `public/index.html` | หน้าเบิก ประวัติ ตั้งค่า และ dialog |
 | `public/app.js` | state ฝั่ง browser, fetch API, draft, render และ event handlers |
 | `public/invc.js` | หน้า import, แก้ QTY_DISP, ลบรายการ และส่งรายการพร้อมเบิกเข้าสู่ร่าง |

@@ -232,12 +232,16 @@ async function checkStatus() {
   }
 }
 
+function historyReceiptLabel(issue) {
+  return issue.outtype === '3' ? (issue.receiveno ?? 'ไม่พบคู่ใบรับที่ยืนยันได้') : '-';
+}
+
 async function loadHistory() {
   const body = $('#historyBody');
   body.innerHTML = '<tr><td colspan="7">กำลังโหลด…</td></tr>';
   try {
     const data = await api('/api/issues');
-    body.innerHTML = data.rows.length ? data.rows.map((row) => `<tr><td><button class="issue-detail-button" type="button" data-view-issue="${row.outno}" data-run-no="${row.runno}">#${row.outno} <span>ดูรายละเอียด</span></button></td><td>${escapeHtml(ISSUE_TYPES[row.outtype] || row.outtype)}</td><td>${escapeHtml(row.outdate)}</td><td>${escapeHtml(row.realno || '-')}</td><td>${row.itemCount}</td><td>${row.outtype === '3' ? escapeHtml(row.receiveno || 'ไม่พบ') : '-'}</td><td>${escapeHtml(row.remark || '-')}</td></tr>`).join('') : '<tr><td colspan="7">ยังไม่มีประวัติ</td></tr>';
+    body.innerHTML = data.rows.length ? data.rows.map((row) => `<tr><td><button class="issue-detail-button" type="button" data-view-issue="${row.outno}" data-run-no="${row.runno}">#${row.outno} <span>ดูรายละเอียด</span></button></td><td>${escapeHtml(ISSUE_TYPES[row.outtype] || row.outtype)}</td><td>${escapeHtml(row.outdate)}</td><td>${escapeHtml(row.realno || '-')}</td><td>${row.itemCount}</td><td>${escapeHtml(historyReceiptLabel(row))}</td><td>${escapeHtml(row.remark || '-')}</td></tr>`).join('') : '<tr><td colspan="7">ยังไม่มีประวัติ</td></tr>';
   } catch (error) { body.innerHTML = `<tr><td colspan="7">${escapeHtml(error.message)}</td></tr>`; }
 }
 
@@ -255,7 +259,7 @@ async function openIssueDetails(outNo, runNo) {
     const totalUnits = result.rows.reduce((sum, item) => sum + item.totalSmallUnits, 0);
     const totalValue = result.rows.reduce((sum, item) => sum + item.totalValue, 0);
     $('#issueDetailTitle').textContent = `ใบเบิก #${h.outno} · ${ISSUE_TYPES[h.outtype] || h.outtype}`;
-    $('#issueDetailBody').innerHTML = `<div class="detail-meta"><div><small>วันที่เบิก</small><strong>${escapeHtml(h.outdate)}</strong></div><div><small>เลขที่จริง</small><strong>${escapeHtml(h.realno || '-')}</strong></div><div><small>ผู้รับ / ปลายทาง</small><strong>${escapeHtml(h.companyname || '-')}</strong></div><div><small>ใบรับคลังนอก</small><strong>${escapeHtml(h.receiveno || '-')}</strong></div></div>
+    $('#issueDetailBody').innerHTML = `<div class="detail-meta"><div><small>วันที่เบิก</small><strong>${escapeHtml(h.outdate)}</strong></div><div><small>เลขที่จริง</small><strong>${escapeHtml(h.realno || '-')}</strong></div><div><small>ผู้รับ / ปลายทาง</small><strong>${escapeHtml(h.companyname || '-')}</strong></div><div><small>ใบรับคลังนอก</small><strong>${escapeHtml(historyReceiptLabel(h))}</strong></div></div>
       <div class="detail-table-wrap"><table class="detail-table"><thead><tr><th>รหัส / ชื่อยา</th><th>Lot / หมดอายุ</th><th>จำนวนเบิก</th><th>ขนาดบรรจุ</th><th>รวมหน่วยย่อย</th><th>ราคา/หน่วยใหญ่</th><th>มูลค่า</th><th></th></tr></thead><tbody>${result.rows.map((item) => `<tr><td><strong>${escapeHtml(item.drugcode)}</strong><small>${escapeHtml(item.drugname)}</small></td><td><strong>${escapeHtml(item.lotno || '-')}</strong><small>${escapeHtml(item.dateexpire)}</small></td><td>${item.lotamount.toLocaleString('th-TH')} ${escapeHtml(item.lotunitname)}</td><td>${item.packamount.toLocaleString('th-TH')} ${escapeHtml(item.packunitname)}</td><td>${item.totalSmallUnits.toLocaleString('th-TH')} ${escapeHtml(item.packunitname)}</td><td>฿${money(item.lotprice)}</td><td>฿${money(item.totalValue)}</td><td><button class="delete-item-button" type="button" data-delete-drug="${escapeHtml(item.drugcode)}" data-delete-expire="${escapeHtml(item.dateexpire)}" data-delete-name="${escapeHtml(item.drugname)}">ลบรายการ</button></td></tr>`).join('')}</tbody></table></div>
       <div class="detail-summary"><span>${result.rows.length.toLocaleString('th-TH')} รายการ</span><span>รวม ${totalUnits.toLocaleString('th-TH')} หน่วยย่อย</span><strong>มูลค่ารวม ฿${money(totalValue)}</strong></div>${h.remark ? `<div class="detail-remark"><strong>หมายเหตุ</strong> ${escapeHtml(h.remark)}</div>` : ''}`;
   } catch (error) {

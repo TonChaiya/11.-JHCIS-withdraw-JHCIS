@@ -1,14 +1,14 @@
 # ทะเบียนเวอร์ชันไฟล์โครงการ
 
-เอกสารเวอร์ชัน: **1.10.1**
-อัปเดตล่าสุด: **2 ธันวาคม 2026**
+เอกสารเวอร์ชัน: **1.10.6**
+อัปเดตล่าสุด: **3 ธันวาคม 2026**
 
 เลขด้านล่างเป็นเวอร์ชันติดตามภายในที่เริ่มนับจากสภาพระบบวันที่ 6 สิงหาคม 2026 Git history เริ่มที่ snapshot 1.8.2 commit `007a649` จึงยังใช้ Change Log ภายในอธิบายรุ่นก่อนหน้า
 
 ## เวอร์ชันรวม
 
-- Application version จาก `package.json`: **1.10.0**
-- Documentation version: **1.10.1** (baseline 1.0.0; โปรแกรมยังเป็น 1.10.0)
+- Application version จาก `package.json`: **1.10.1**
+- Documentation version: **1.10.6** (baseline 1.0.0)
 
 ### Runtime ที่ตรวจพบในเครื่องนี้
 
@@ -24,15 +24,15 @@
 |---|---:|---|
 | `server.js` | 1.7.0 | เพิ่ม GET API รายงานคงเหลือคลังนอกและรายละเอียดรายรหัส |
 | `lib/config.js` | 1.1.0 | เพิ่มค่าการเชื่อมฐาน Mapping ของ Laragon |
-| `lib/jhcis.js` | 1.1.1 | ยอดตั้งต้นตาม PCU ในการตรวจผลการลบและ READ lock |
+| `lib/jhcis.js` | 1.1.4 | เปิดใช้ตัวจับคู่ร่วมในโมดูลแก้ Lot โดยไม่เปลี่ยน resolver |
 | `lib/invc.js` | 1.1.1 | ละเว้น HOSP_CODE/HOST_CODE ของ HostXP ในทุกขั้นนำเข้า |
 | `lib/outer-store.js` | 1.1.1 | ส่งและตรวจประเภทจริงของรายการในรายงาน รายละเอียด และก่อนจำหน่าย |
 | `lib/negative-stock.js` | 1.1.0 | ใช้ `cdrugremain` และแยกยอดยกมา/รับ/จ่าย/คงเหลือรายเดือนตาม JHCIS |
 | `lib/issue-anomalies.js` | 1.0.0 | ตรวจใบย้อนหลังเกินยอดปลอดภัย ล็อตติดลบ และไทม์ไลน์แบบ read-only |
-| `lib/lot-correction.js` | 1.0.0 | Preview, validation, Audit และ UPDATE Lot ของรายการจ่าย/ใบรับคู่กัน |
+| `lib/lot-correction.js` | 1.0.1 | ยืนยันคู่ทั้งใบก่อนแก้ Lot และตรวจซ้ำภายใต้ named lock เดิม |
 | `lib/outer-balance-report.js` | 1.0.0 | คำนวณคงเหลือปลายช่วง/ปัจจุบันตามตัวกรองและ Trace แบบ read-only |
-| `package.json` | 1.10.0 | Phase 8 รูปแบบร่วมทั้งแปดหน้า |
-| `package-lock.json` | 1.10.0 | ล็อก dependency และรุ่นโปรแกรม npm |
+| `package.json` | 1.10.1 | Phase 1 การแสดงใบรับคู่ใน History |
+| `package-lock.json` | 1.10.1 | ล็อก dependency และรุ่นโปรแกรม npm |
 | `pnpm-lock.yaml` | 1.1.0 | ล็อก multer และ xlsx |
 | `start.bat` | 1.1.1 | เปิดระบบบน Windows และตรวจหา Node.js จากหลายตำแหน่งให้เข้ากับ Laragon/Windows หลังย้ายเครื่อง |
 | `.htaccess` | 1.0.0 | Apache redirect |
@@ -44,7 +44,7 @@
 |---|---:|---|
 | `public/index.html` | 1.10.0 | โหลด CSS รูปแบบร่วมหลัง CSS เฉพาะหน้า |
 | `public/issue-history.css` | 1.0.0 | พื้นผิวต่อเนื่อง ตารางหัวติด และ dialog แบบ scoped |
-| `public/app.js` | 1.2.0 | เลือกเองหลายล็อตต่างวันหมดอายุและจำร่างแยกล็อต |
+| `public/app.js` | 1.2.1 | แสดงข้อความเมื่อ History ยืนยันคู่ไม่ได้ |
 | `public/invc.js` | 1.2.1 | ไม่ใช้ข้อมูล HostXP เติมผู้รับ/ปลายทางใบเบิก |
 | `public/invc.css` | 1.3.0 | พื้นผิวต่อเนื่อง หัวตารางติด และกล่อง preview/คู่ยาแบบ scoped |
 | `public/outer-store.js` | 1.2.2 | เพิ่มคลาสสถานะการแสดงผลและ aria-pressed ของแท็บ |
@@ -66,12 +66,14 @@
 | `test/invc.test.js` | 1.1.2 | ทดสอบว่า HostXP code ต่างกันยังรวมตาม WORKING_CODE |
 | `test/outer-store.test.js` | 1.1.1 | ตรวจประเภทจริงใน response |
 | `test/outer-store-ui.test.js` | 1.0.1 | เพิ่มกรณีผลตอบกลับผิดหมวดและห้ามส่งเมื่อประเภทเปลี่ยนหลังเปิด dialog |
-| `test/issue-deletion.test.js` | 1.0.0 | ทดสอบ deletion impact, READ lock และคำเตือน |
+| `test/issue-deletion.test.js` | 1.0.1 | ยืนยันคู่ก่อนลบ, ประเภท 1/2, partial delete และป้องกันคู่กำกวม |
+| `test/history-receipts.test.js` | 1.0.1 | คง coverage History และตรวจ SELECT ที่ใช้ชื่อตารางตรงกับล็อก |
+| `test/lot-correction-receipts.test.js` | 1.0.0 | คู่กำกวม/เปลี่ยนหลังพรีวิว, ล็อกเดิม, การชดเชย และการคงคู่หลังแก้ |
 | `test/negative-stock.test.js` | 1.1.0 | เพิ่มทดสอบช่วงเดือน พร้อมรอบติดลบและการไม่มี mutation |
 | `test/issue-anomalies.test.js` | 1.1.0 | เพิ่มทดสอบยอดปลายทาง validation เหตุผล และขอบเขต UPDATE |
 | `test/outer-balance-report.test.js` | 1.0.1 | เพิ่ม regression test ว่าต้องเลือกตัวกรองและกดค้นหาเอง |
-| `README.md` | 1.9.1 | แยกงานโอนคลังใหญ่จากงานรับ–จ่ายอิสระของคลังนอก |
-| `AGENTS.md` | 1.0.2 | กติกาถาวรของเจ้าของ การใช้หลักฐานเดิม และข้อห้ามแก้เลข/จับคู่โดยพลการ |
+| `README.md` | 1.9.4 | สรุปการใช้ตัวจับคู่ร่วมครบสาม workflow |
+| `AGENTS.md` | 1.0.6 | ใช้หลักฐานเดิม ระบุขอบเขตข้อยกเว้นสำรอง และไม่รวม runtime artifacts |
 | `C:\laragon\usr\Procfile` | environment | ปัจจุบันไม่มีรายการ autorun ของโครงการ |
 
 ## ไฟล์ที่ไม่กำหนดเวอร์ชัน
