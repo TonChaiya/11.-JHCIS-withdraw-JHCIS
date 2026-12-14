@@ -12,6 +12,13 @@ These rules apply to the entire `C:\laragon\www\11.-JHCIS-withdraw-JHCIS` projec
 8. Never place database passwords, real credentials, patient data, or other secrets in documentation, source code, tests, or change-log entries.
 9. Verify JHCIS table and column behavior against the actual target schema before changing SQL that reads, writes, or deletes data.
 
+## Permanent versioning rules
+
+- Use `MAJOR.MINOR.PATCH` for application releases: PATCH for fixes and compatible improvements, MINOR for new compatible features, and MAJOR for breaking changes.
+- The application and main documentation release versions must match at release. Synchronize `package.json`, the project version fields in `package-lock.json`, the displayed application version, the README, and the main documentation entry point and index.
+- Documentation-only changes increment Documentation Revision (e.g. `Rev.01` → `Rev.02`), not the application or main documentation release version. Start at `Rev.01` for a new application release.
+- Keep independent per-file versions in the file registry and documentation index. Preserve historical changelog entries and their versions.
+
 ## Permanent owner-confirmed JHCIS rules
 
 - The outer warehouse can receive drugs directly. Its receiving, issuing, and document-numbering workflows are independent of main-warehouse withdrawals. A receipt without a main-warehouse issue header can be legitimate; overlapping numbers across workflows are not inherently errors.

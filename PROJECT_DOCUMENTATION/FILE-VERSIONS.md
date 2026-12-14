@@ -1,14 +1,14 @@
 # ทะเบียนเวอร์ชันไฟล์โครงการ
 
-เอกสารเวอร์ชัน: **1.10.9**
-อัปเดตล่าสุด: **3 ธันวาคม 2026**
+เอกสารเวอร์ชัน: **1.10.10**
+อัปเดตล่าสุด: **14 ธันวาคม 2026**
 
 เลขด้านล่างเป็นเวอร์ชันติดตามภายในที่เริ่มนับจากสภาพระบบวันที่ 6 สิงหาคม 2026 Git history เริ่มที่ snapshot 1.8.2 commit `007a649` จึงยังใช้ Change Log ภายในอธิบายรุ่นก่อนหน้า
 
 ## เวอร์ชันรวม
 
-- Application version จาก `package.json`: **1.10.1**
-- Documentation version: **1.10.9** (baseline 1.0.0)
+- Application version จาก `package.json`: **v1.10.2**
+- รุ่นเอกสารหลัก: **v1.10.2** · Documentation Revision: **Rev.01**
 
 ### Runtime ที่ตรวจพบในเครื่องนี้
 
@@ -31,8 +31,8 @@
 | `lib/issue-anomalies.js` | 1.0.0 | ตรวจใบย้อนหลังเกินยอดปลอดภัย ล็อตติดลบ และไทม์ไลน์แบบ read-only |
 | `lib/lot-correction.js` | 1.0.1 | ยืนยันคู่ทั้งใบก่อนแก้ Lot และตรวจซ้ำภายใต้ named lock เดิม |
 | `lib/outer-balance-report.js` | 1.0.0 | คำนวณคงเหลือปลายช่วง/ปัจจุบันตามตัวกรองและ Trace แบบ read-only |
-| `package.json` | 1.10.1 | Phase 1 การแสดงใบรับคู่ใน History |
-| `package-lock.json` | 1.10.1 | ล็อก dependency และรุ่นโปรแกรม npm |
+| `package.json` | 1.10.2 | เมทาดาทารุ่นโปรแกรม |
+| `package-lock.json` | 1.10.2 | ปรับเลขรุ่นโปรเจกต์โดยไม่เปลี่ยน dependency |
 | `pnpm-lock.yaml` | 1.1.0 | ล็อก multer และ xlsx |
 | `start.bat` | 1.1.1 | เปิดระบบบน Windows และตรวจหา Node.js จากหลายตำแหน่งให้เข้ากับ Laragon/Windows หลังย้ายเครื่อง |
 | `.htaccess` | 1.0.0 | Apache redirect |
@@ -42,7 +42,7 @@
 
 | ไฟล์ | เวอร์ชันติดตาม | หน้าที่โดยย่อ |
 |---|---:|---|
-| `public/index.html` | 1.10.0 | โหลด CSS รูปแบบร่วมหลัง CSS เฉพาะหน้า |
+| `public/index.html` | 1.10.1 | แสดงเลขรุ่นโปรแกรมที่หัวเว็บและชื่อแท็บ |
 | `public/issue-history.css` | 1.0.0 | พื้นผิวต่อเนื่อง ตารางหัวติด และ dialog แบบ scoped |
 | `public/app.js` | 1.2.3 | แยกเอกสารที่จะลบจากผลต่อยอดแต่ละคลัง |
 | `public/invc.js` | 1.2.2 | ป้ายแดงหมดอายุรายล็อตในพรีวิว Excel |
@@ -73,8 +73,8 @@
 | `test/negative-stock.test.js` | 1.1.0 | เพิ่มทดสอบช่วงเดือน พร้อมรอบติดลบและการไม่มี mutation |
 | `test/issue-anomalies.test.js` | 1.1.0 | เพิ่มทดสอบยอดปลายทาง validation เหตุผล และขอบเขต UPDATE |
 | `test/outer-balance-report.test.js` | 1.0.1 | เพิ่ม regression test ว่าต้องเลือกตัวกรองและกดค้นหาเอง |
-| `README.md` | 1.9.4 | สรุปการใช้ตัวจับคู่ร่วมครบสาม workflow |
-| `AGENTS.md` | 1.0.6 | ใช้หลักฐานเดิม ระบุขอบเขตข้อยกเว้นสำรอง และไม่รวม runtime artifacts |
+| `README.md` | 1.9.5 | สรุปรุ่นโปรแกรม รุ่นเอกสาร และ revision |
+| `AGENTS.md` | 1.0.7 | กติกาถาวรสำหรับเลขรุ่นและ revision เอกสาร |
 | `C:\laragon\usr\Procfile` | environment | ปัจจุบันไม่มีรายการ autorun ของโครงการ |
 
 ## ไฟล์ที่ไม่กำหนดเวอร์ชัน
